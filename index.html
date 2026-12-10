@@ -925,44 +925,128 @@
         return c.toDataURL('image/jpeg', 0.74);
       }
       function makeScaryFaceUri(seed) {
-        const mouths = [
-          'M55 145 Q100 185 145 145 Q100 160 55 145 Z',
-          'M60 140 Q100 190 140 140 Q100 155 60 140 Z',
-          'M50 150 Q100 175 150 150 Q100 165 50 150 Z'
-        ];
-        const mouth = mouths[seed % mouths.length];
-        const eyeY = 78 + (seed % 6);
-        const rot = (seed % 7) - 3;
-        const arabic = ['الموت يراك', 'لا مفر', 'هو هنا', 'ابتسم'][seed % 4];
-        const esp = ['TE VEO', 'SONRÍE', 'YABUJIN', 'NO HAY SALIDA'][seed % 4];
-        const skin = ['#d8c9b4', '#cdbba3', '#bfae98', '#e0d2bf'][seed % 4];
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">
+        const rnd = (n) => ((seed * 9301 + 49297 * n) % 233280) / 233280;
+        const skin = ['#cfc2ad', '#b8a48c', '#d6c8b6', '#a99a87'][seed % 4];
+        const skin2 = ['#6b5a4a', '#4a3a30', '#5a4a3e', '#3f332b'][seed % 4];
+        const rot = (rnd(1) - 0.5) * 10;
+        const eyeY = 74 + Math.floor(rnd(2) * 10);
+        const eyeGap = 28 + Math.floor(rnd(3) * 8);
+        const leftEyeW = 14 + Math.floor(rnd(4) * 7);
+        const rightEyeW = 13 + Math.floor(rnd(5) * 8);
+        const leftEyeH = 10 + Math.floor(rnd(6) * 10);
+        const rightEyeH = 9 + Math.floor(rnd(7) * 11);
+        const mouthY = 146 + Math.floor(rnd(8) * 10);
+        const mouthW = 38 + Math.floor(rnd(9) * 18);
+        const mouthOpen = 18 + Math.floor(rnd(10) * 18);
+        const toothCount = 8 + Math.floor(rnd(11) * 7);
+        const noseW = 6 + Math.floor(rnd(12) * 4);
+        const arabic = ['الموت يراك', 'لا مفر', 'هو هنا', 'ابتسم', 'ارجع'][seed % 5];
+        const esp = ['TE VEO', 'SONRÍE', 'YABUJIN', 'NO HAY SALIDA', 'DESPIERTA'][seed % 5];
+        const pupils = rnd(13) > 0.35;
+        const extraEye = rnd(14) > 0.72;
+        const stitched = rnd(15) > 0.75;
+        const blackEyes = rnd(16) > 0.55;
+        const smileTilt = (rnd(17) - 0.5) * 18;
+
+        let teeth = '';
+        for (let i = 0; i < toothCount; i++) {
+          const x = (100 - mouthW) + (i * (mouthW * 2 / (toothCount - 1)));
+          const yTop = mouthY - mouthOpen/2 + 2;
+          const yBot = mouthY + mouthOpen/2 - 2;
+          const h = 6 + (i % 3) * 2;
+          teeth += `<rect x="${x-3}" y="${yTop}" width="5" height="${h}" fill="#e7dcc8" />`;
+          teeth += `<rect x="${x-3}" y="${yBot-h+2}" width="5" height="${h}" fill="#d8cdb8" />`;
+        }
+
+        let stitches = '';
+        if (stitched) {
+          for (let i = 0; i < 6; i++) {
+            const x = (100 - mouthW + 8) + i * (mouthW*2-16)/5;
+            stitches += `<line x1="${x}" y1="${mouthY-mouthOpen/2-6}" x2="${x+2}" y2="${mouthY+mouthOpen/2+6}" stroke="#8a7a6a" stroke-width="1.5"/>`;
+          }
+        }
+
+        const extraEyeSvg = extraEye ? `
+          <ellipse cx="100" cy="${eyeY-28}" rx="10" ry="13" fill="#0a0000"/>
+          <ellipse cx="100" cy="${eyeY-26}" rx="4" ry="6" fill="#220000"/>
+          ${pupils ? `<circle cx="101" cy="${eyeY-29}" r="2" fill="#ff1a1a"/>` : ''}
+          <path d="M90 ${eyeY-22} Q100 ${eyeY-12} 110 ${eyeY-22}" fill="none" stroke="rgba(120,0,0,0.5)" stroke-width="1.5"/>` : '';
+
+        const leftSocket = blackEyes
+          ? `<ellipse cx="${100-eyeGap}" cy="${eyeY}" rx="${leftEyeW}" ry="${leftEyeH}" fill="#050000"/>
+             <ellipse cx="${100-eyeGap}" cy="${eyeY+1}" rx="${Math.max(4,leftEyeW-6)}" ry="${Math.max(4,leftEyeH-5)}" fill="#000"/>
+             ${pupils ? `<circle cx="${100-eyeGap+2}" cy="${eyeY-2}" r="2.2" fill="#ff2020"/>` : ''}`
+          : `<ellipse cx="${100-eyeGap}" cy="${eyeY}" rx="${leftEyeW}" ry="${leftEyeH}" fill="#efe7d8"/>
+             <ellipse cx="${100-eyeGap + (rnd(18)-0.5)*4}" cy="${eyeY+2}" rx="${Math.max(4,leftEyeW-7)}" ry="${Math.max(4,leftEyeH-5)}" fill="#1a120f"/>
+             <circle cx="${100-eyeGap+1}" cy="${eyeY-1}" r="2" fill="#b30000"/>`;
+
+        const rightSocket = blackEyes
+          ? `<ellipse cx="${100+eyeGap}" cy="${eyeY + Math.floor((rnd(19)-0.5)*6)}" rx="${rightEyeW}" ry="${rightEyeH}" fill="#050000"/>
+             <ellipse cx="${100+eyeGap}" cy="${eyeY+1}" rx="${Math.max(4,rightEyeW-6)}" ry="${Math.max(4,rightEyeH-5)}" fill="#000"/>
+             ${pupils ? `<circle cx="${100+eyeGap-1}" cy="${eyeY-2}" r="2" fill="#ff2020"/>` : ''}`
+          : `<ellipse cx="${100+eyeGap}" cy="${eyeY + Math.floor((rnd(19)-0.5)*6)}" rx="${rightEyeW}" ry="${rightEyeH}" fill="#ece3d2"/>
+             <ellipse cx="${100+eyeGap + (rnd(20)-0.5)*4}" cy="${eyeY+2}" rx="${Math.max(4,rightEyeW-7)}" ry="${Math.max(4,rightEyeH-5)}" fill="#120d0b"/>
+             <circle cx="${100+eyeGap-1}" cy="${eyeY-1}" r="1.8" fill="#a00000"/>`;
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230">
   <defs>
-    <filter id="n${seed}"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
-    <radialGradient id="g${seed}" cx="50%" cy="40%" r="65%">
-      <stop offset="0%" stop-color="${skin}"/><stop offset="100%" stop-color="#2a1a14"/>
+    <filter id="n${seed}">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="${seed}" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough${seed}">
+      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="2" seed="${seed+1}" result="n"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" result="a"/>
+      <feBlend in="SourceGraphic" in2="a" mode="multiply"/>
+    </filter>
+    <radialGradient id="g${seed}" cx="45%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="${skin}"/>
+      <stop offset="55%" stop-color="#9a8a78"/>
+      <stop offset="100%" stop-color="${skin2}"/>
     </radialGradient>
+    <linearGradient id="bg${seed}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="100%" stop-color="#120000"/>
+    </linearGradient>
   </defs>
-  <rect width="200" height="220" fill="#050505"/>
-  <g filter="url(#n${seed})" transform="rotate(${rot} 100 110)">
-    <ellipse cx="100" cy="108" rx="74" ry="90" fill="url(#g${seed})"/>
-    <ellipse cx="70" cy="${eyeY}" rx="18" ry="22" fill="#050000"/>
-    <ellipse cx="130" cy="${eyeY + (seed%5)-2}" rx="18" ry="22" fill="#050000"/>
-    <ellipse cx="70" cy="${eyeY+4}" rx="7" ry="10" fill="#1a0000"/>
-    <ellipse cx="130" cy="${eyeY+2}" rx="7" ry="10" fill="#1a0000"/>
-    <circle cx="73" cy="${eyeY-4}" r="3" fill="#ff1a2a"/>
-    <circle cx="133" cy="${eyeY-6}" r="3" fill="#ff1a2a"/>
-    <path d="M95 88 L86 128 L100 136 L114 128 L105 88" fill="none" stroke="rgba(20,0,0,0.5)" stroke-width="2"/>
-    <path d="${mouth}" fill="#120000"/>
-    <path d="M62 148 L72 160 L82 148 L92 162 L102 148 L112 162 L122 148 L132 160 L140 148" fill="none" stroke="#d6d0c8" stroke-width="2"/>
-    <path d="M58 ${eyeY+20} Q54 ${eyeY+50} 60 ${eyeY+75}" fill="none" stroke="rgba(160,0,20,0.75)" stroke-width="2.5"/>
-    <path d="M142 ${eyeY+20} Q146 ${eyeY+50} 140 ${eyeY+75}" fill="none" stroke="rgba(160,0,20,0.75)" stroke-width="2.5"/>
-    <text x="100" y="28" text-anchor="middle" font-size="15" fill="rgba(255,30,50,0.8)" font-family="monospace">${esp}</text>
-    <text x="100" y="210" text-anchor="middle" font-size="14" fill="rgba(255,120,120,0.65)" font-family="monospace">${arabic}</text>
+  <rect width="200" height="230" fill="url(#bg${seed})"/>
+  <g filter="url(#n${seed})" transform="rotate(${rot} 100 115)">
+    <!-- head -->
+    <path d="M42 70 Q45 25 100 18 Q155 25 158 72 L160 128 Q156 175 132 198 Q100 214 68 198 Q44 175 40 128 Z" fill="url(#g${seed})" stroke="rgba(20,10,8,0.45)" stroke-width="2"/>
+    <!-- cheek shadows -->
+    <ellipse cx="58" cy="122" rx="14" ry="26" fill="rgba(0,0,0,0.18)"/>
+    <ellipse cx="142" cy="122" rx="14" ry="26" fill="rgba(0,0,0,0.18)"/>
+    <!-- eye sockets -->
+    <ellipse cx="${100-eyeGap}" cy="${eyeY}" rx="${leftEyeW+4}" ry="${leftEyeH+5}" fill="rgba(0,0,0,0.35)"/>
+    <ellipse cx="${100+eyeGap}" cy="${eyeY}" rx="${rightEyeW+4}" ry="${rightEyeH+5}" fill="rgba(0,0,0,0.35)"/>
+    ${leftSocket}
+    ${rightSocket}
+    ${extraEyeSvg}
+    <!-- nose -->
+    <path d="M100 84 L${100-noseW} 126 Q100 132 ${100+noseW} 126 Z" fill="rgba(40,25,20,0.28)" stroke="rgba(20,10,8,0.35)" stroke-width="1.2"/>
+    <ellipse cx="${100-noseW/2}" cy="127" rx="2.5" ry="2" fill="rgba(0,0,0,0.45)"/>
+    <ellipse cx="${100+noseW/2}" cy="127" rx="2.5" ry="2" fill="rgba(0,0,0,0.45)"/>
+    <!-- mouth -->
+    <g transform="rotate(${smileTilt} 100 ${mouthY})">
+      <path d="M${100-mouthW} ${mouthY} Q100 ${mouthY-mouthOpen} ${100+mouthW} ${mouthY} Q100 ${mouthY+mouthOpen} ${100-mouthW} ${mouthY} Z" fill="#0a0000" stroke="#2a1410" stroke-width="1.5"/>
+      ${teeth}
+      <path d="M${100-mouthW+4} ${mouthY} Q100 ${mouthY+4} ${100+mouthW-4} ${mouthY}" fill="none" stroke="rgba(120,0,0,0.6)" stroke-width="1.5"/>
+      ${stitches}
+    </g>
+    <!-- cracks / dirt -->
+    <path d="M55 45 L62 62 L58 78 M145 52 L138 68 L142 84 M100 18 L98 38" fill="none" stroke="rgba(30,15,10,0.25)" stroke-width="1"/>
+    <path d="M48 150 Q60 165 75 170 M152 150 Q140 165 125 170" fill="none" stroke="rgba(90,0,0,0.25)" stroke-width="2"/>
+    <!-- blood from eyes/mouth -->
+    <path d="M${100-eyeGap-5} ${eyeY+leftEyeH} Q${100-eyeGap-10} ${eyeY+30} ${100-eyeGap-2} ${eyeY+48}" fill="none" stroke="rgba(150,0,15,0.75)" stroke-width="2"/>
+    <path d="M${100+eyeGap+5} ${eyeY+rightEyeH} Q${100+eyeGap+10} ${eyeY+32} ${100+eyeGap+2} ${eyeY+50}" fill="none" stroke="rgba(150,0,15,0.7)" stroke-width="2"/>
+    <path d="M${100+mouthW-8} ${mouthY+8} Q${100+mouthW} ${mouthY+26} ${100+mouthW-10} ${mouthY+40}" fill="none" stroke="rgba(140,0,10,0.55)" stroke-width="2"/>
   </g>
-  <g stroke="rgba(0,255,100,0.08)" stroke-width="1">
-    ${Array.from({length:22}, (_,i)=>`<line x1="0" y1="${i*10}" x2="200" y2="${i*10}"/>`).join('')}
+  <!-- scanlines -->
+  <g stroke="rgba(0,255,100,0.06)" stroke-width="1">
+    ${Array.from({length:23}, (_,i)=>`<line x1="0" y1="${i*10}" x2="200" y2="${i*10}"/>`).join('')}
   </g>
+  <text x="100" y="18" text-anchor="middle" font-size="13" fill="rgba(255,30,50,0.85)" font-family="monospace">${esp}</text>
+  <text x="100" y="225" text-anchor="middle" font-size="13" fill="rgba(255,120,120,0.7)" font-family="monospace">${arabic} / YABUJIN</text>
 </svg>`;
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
@@ -991,9 +1075,13 @@
           if (i % 5 === 0) {
             img.src = makeScaryFaceUri(i * 7 + rint(1, 99));
             img.dataset.kind = 'face';
+            img.style.mixBlendMode = 'normal';
+            img.style.filter = 'contrast(1.15) saturate(0.75) brightness(0.85)';
           } else if (i % 3 === 0) {
             img.src = makeWeirdDataUri(i * 13 + rint(1, 999));
             img.dataset.kind = 'gen';
+            img.style.mixBlendMode = 'normal';
+            img.style.filter = 'contrast(1.1) saturate(0.8) brightness(0.8)';
           } else {
             const w = rint(200, 420);
             const h = rint(180, 360);
@@ -1135,8 +1223,12 @@
               img.dataset.seed = String(newSeed);
             } else if (img.dataset.kind === 'face') {
               img.src = makeScaryFaceUri(rint(1, 9999));
+              img.style.mixBlendMode = 'normal';
+              img.style.filter = 'contrast(1.15) saturate(0.75) brightness(0.85)';
             } else {
               img.src = makeWeirdDataUri(rint(1, 9999));
+              img.style.mixBlendMode = 'normal';
+              img.style.filter = 'contrast(1.1) saturate(0.8) brightness(0.8)';
             }
           }
           const label = card.querySelector('.label');
@@ -1161,28 +1253,54 @@
       }
 
       function makeScaryEyeUri(seed) {
-        const pupilX = 50 + ((seed % 9) - 4) * 2;
-        const pupilY = 50 + ((seed % 7) - 3) * 2;
-        const iris = ['#7a0000', '#8f1a00', '#3a5a1a', '#5a1a3a', '#111'][seed % 5];
-        const red = seed % 3 === 0 ? 1 : 0;
+        const rnd = (n) => ((seed * 8121 + 28411 * n) % 233280) / 233280;
+        const pupilX = 52 + (rnd(1) - 0.5) * 16;
+        const pupilY = 52 + (rnd(2) - 0.5) * 14;
+        const irisColors = ['#6b0000', '#7a1a00', '#2f3a10', '#4a1030', '#1a1a1a', '#4d0000'];
+        const iris = irisColors[seed % irisColors.length];
+        const sclera = seed % 3 === 0 ? '#e8d8c8' : (seed % 3 === 1 ? '#f0e6d8' : '#d9c8b8');
+        const veinColor = seed % 2 === 0 ? 'rgba(140,0,0,0.55)' : 'rgba(90,0,0,0.5)';
+        const lid = 18 + Math.floor(rnd(3) * 10);
+        const bloodshot = Math.floor(rnd(4) * 4) + 3;
+        let veins = '';
+        for (let i = 0; i < bloodshot; i++) {
+          const x1 = 12 + rnd(i+10)*20;
+          const y1 = 45 + rnd(i+20)*20;
+          const x2 = pupilX - 10 + rnd(i+30)*20;
+          const y2 = pupilY - 8 + rnd(i+40)*16;
+          const x3 = 85 - rnd(i+50)*20;
+          const y3 = 40 + rnd(i+60)*25;
+          veins += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${x2.toFixed(1)} ${y2.toFixed(1)} ${x3.toFixed(1)} ${y3.toFixed(1)}" fill="none" stroke="${veinColor}" stroke-width="${0.8 + rnd(i)*1.2}"/>`;
+        }
+        const darkRing = seed % 4 !== 0;
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
-    <radialGradient id="w${seed}" cx="40%" cy="35%" r="70%">
-      <stop offset="0%" stop-color="#f5efe8"/><stop offset="100%" stop-color="#b8a89a"/>
+    <radialGradient id="w${seed}" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="${sclera}"/>
+      <stop offset="100%" stop-color="#8a7a6a"/>
     </radialGradient>
-    <radialGradient id="i${seed}" cx="40%" cy="35%" r="60%">
-      <stop offset="0%" stop-color="${iris}"/><stop offset="100%" stop-color="#000"/>
+    <radialGradient id="i${seed}" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="${iris}"/>
+      <stop offset="100%" stop-color="#000"/>
     </radialGradient>
-    <filter id="b${seed}"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <filter id="b${seed}">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="${seed}"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
   </defs>
+  <rect width="120" height="120" fill="transparent"/>
   <g filter="url(#b${seed})">
-    <path d="M10 60 Q60 ${10 + (seed%10)} 110 60 Q60 ${110 - (seed%10)} 10 60 Z" fill="url(#w${seed})" stroke="#3a1a1a" stroke-width="2"/>
-    <circle cx="${pupilX}" cy="${pupilY}" r="22" fill="url(#i${seed})"/>
-    <circle cx="${pupilX}" cy="${pupilY}" r="11" fill="#050000"/>
-    <circle cx="${pupilX-4}" cy="${pupilY-5}" r="4" fill="rgba(255,255,255,0.8)"/>
-    <circle cx="${pupilX+6}" cy="${pupilY+3}" r="2" fill="rgba(255,255,255,0.4)"/>
-    ${red ? `<path d="M18 55 L38 58 M18 65 L38 62 M82 58 L102 55 M82 62 L102 65" stroke="rgba(160,0,0,0.6)" stroke-width="1.5"/>` : ''}
-    ${seed % 2 === 0 ? `<path d="M30 ${30 + (seed%10)} Q35 50 30 70" fill="none" stroke="rgba(120,0,0,0.35)" stroke-width="1.5"/>` : `<path d="M90 ${30 + (seed%10)} Q85 50 90 70" fill="none" stroke="rgba(120,0,0,0.35)" stroke-width="1.5"/>`}
+    <path d="M8 60 Q60 ${lid} 112 60 Q60 ${120-lid} 8 60 Z" fill="url(#w${seed})" stroke="#2a1410" stroke-width="2.5"/>
+    ${veins}
+    <circle cx="${pupilX}" cy="${pupilY}" r="23" fill="url(#i${seed})" stroke="rgba(0,0,0,0.6)" stroke-width="1"/>
+    ${darkRing ? `<circle cx="${pupilX}" cy="${pupilY}" r="19" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>` : ''}
+    <circle cx="${pupilX}" cy="${pupilY}" r="10" fill="#020000"/>
+    <circle cx="${pupilX-5}" cy="${pupilY-6}" r="3.5" fill="rgba(255,255,255,0.75)"/>
+    <circle cx="${pupilX+6}" cy="${pupilY+4}" r="1.8" fill="rgba(255,255,255,0.35)"/>
+    <!-- eyelid shadow -->
+    <path d="M12 58 Q60 ${lid+6} 108 58" fill="none" stroke="rgba(40,10,10,0.35)" stroke-width="4"/>
+    <!-- lower grime -->
+    <path d="M20 ${120-lid-8} Q40 ${120-lid+2} 55 ${120-lid-6}" fill="none" stroke="rgba(80,0,0,0.25)" stroke-width="2"/>
   </g>
 </svg>`;
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
