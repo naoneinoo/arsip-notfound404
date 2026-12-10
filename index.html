@@ -1160,16 +1160,51 @@
         if (audioStarted) noiseBurst();
       }
 
+      function makeScaryEyeUri(seed) {
+        const pupilX = 50 + ((seed % 9) - 4) * 2;
+        const pupilY = 50 + ((seed % 7) - 3) * 2;
+        const iris = ['#7a0000', '#8f1a00', '#3a5a1a', '#5a1a3a', '#111'][seed % 5];
+        const red = seed % 3 === 0 ? 1 : 0;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="w${seed}" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f5efe8"/><stop offset="100%" stop-color="#b8a89a"/>
+    </radialGradient>
+    <radialGradient id="i${seed}" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="${iris}"/><stop offset="100%" stop-color="#000"/>
+    </radialGradient>
+    <filter id="b${seed}"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  </defs>
+  <g filter="url(#b${seed})">
+    <path d="M10 60 Q60 ${10 + (seed%10)} 110 60 Q60 ${110 - (seed%10)} 10 60 Z" fill="url(#w${seed})" stroke="#3a1a1a" stroke-width="2"/>
+    <circle cx="${pupilX}" cy="${pupilY}" r="22" fill="url(#i${seed})"/>
+    <circle cx="${pupilX}" cy="${pupilY}" r="11" fill="#050000"/>
+    <circle cx="${pupilX-4}" cy="${pupilY-5}" r="4" fill="rgba(255,255,255,0.8)"/>
+    <circle cx="${pupilX+6}" cy="${pupilY+3}" r="2" fill="rgba(255,255,255,0.4)"/>
+    ${red ? `<path d="M18 55 L38 58 M18 65 L38 62 M82 58 L102 55 M82 62 L102 65" stroke="rgba(160,0,0,0.6)" stroke-width="1.5"/>` : ''}
+    ${seed % 2 === 0 ? `<path d="M30 ${30 + (seed%10)} Q35 50 30 70" fill="none" stroke="rgba(120,0,0,0.35)" stroke-width="1.5"/>` : `<path d="M90 ${30 + (seed%10)} Q85 50 90 70" fill="none" stroke="rgba(120,0,0,0.35)" stroke-width="1.5"/>`}
+  </g>
+</svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
       function spawnEye() {
         const existing = document.querySelectorAll('.eye');
-        if (existing.length > 8) existing[0].remove();
+        if (existing.length > 10) existing[0].remove();
         const e = document.createElement('div');
         e.className = 'eye';
-        e.textContent = pick(['👁️', '👁', '◉', '☉', '🜏', '⌀', '◎']);
-        e.style.left = rint(2, 92) + 'vw';
-        e.style.top = rint(5, 90) + 'vh';
+        const size = rint(34, 90);
+        const seed = rint(1, 9999);
+        // mix: scary eye SVG or small scary face
+        if (Math.random() < 0.6) {
+          e.innerHTML = '<img src="' + makeScaryEyeUri(seed) + '" alt="" style="width:' + size + 'px;height:' + size + 'px;display:block;filter:drop-shadow(0 0 10px rgba(255,0,0,0.9)) contrast(1.2);">';
+        } else {
+          const fsize = rint(44, 100);
+          e.innerHTML = '<img src="' + makeScaryFaceUri(seed) + '" alt="" style="width:' + fsize + 'px;height:' + Math.floor(fsize*1.1) + 'px;display:block;filter:drop-shadow(0 0 12px rgba(255,0,0,0.85)) contrast(1.25) saturate(0.8);border-radius:50%;">';
+        }
+        e.style.left = rint(2, 88) + 'vw';
+        e.style.top = rint(5, 88) + 'vh';
         e.style.animationDuration = rand(3, 8).toFixed(1) + 's';
-        e.style.fontSize = rint(18, 46) + 'px';
         document.body.appendChild(e);
         setTimeout(() => { e.remove(); }, rint(4000, 12000));
       }
@@ -1215,7 +1250,7 @@
         if (Math.random() < 0.75) {
           face.innerHTML = '<img src="' + makeScaryFaceUri(rint(1,9999)) + '" alt="" style="width:min(72vw,420px);height:min(78vw,460px);object-fit:contain;filter:contrast(1.3) drop-shadow(0 0 25px red);">';
         } else {
-          face.innerHTML = '<div style="font-size:min(45vw,360px);filter:drop-shadow(0 0 30px red);">👁️</div>';
+          face.innerHTML = '<img src="' + makeScaryEyeUri(rint(1,9999)) + '" alt="" style="width:min(70vw,420px);height:min(70vw,420px);object-fit:contain;filter:drop-shadow(0 0 30px red) contrast(1.3);">';
         }
         jumpscare.classList.add('show');
         triggerFlash('invert');
