@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Y̷O̸U̵ ̶S̷H̴O̵U̸L̷D̶ ̵N̸O̷T̵ ̶B̷E̸ ̴H̵E̷R̶E̵</title>
+  <meta name="description" content="???.">
+  <link rel="preconnect" href="https://picsum.photos">
+  <style>
+    :root {
+      --bg: #050505;
+      --fg: #d7ffd9;
+      --acid: #9dff00;
+      --blood: #ff1a4b;
+      --cyan: #00ffee;
+      --warn: #ffe600;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); overflow-x: hidden; }
+    body {
+      min-height: 100vh;
+      font-family: "Courier New", Courier, monospace;
+      cursor: crosshair;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(157,255,0,0.08), transparent 40%),
+        radial-gradient(ellipse at 80% 80%, rgba(255,26,75,0.09), transparent 45%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+        #050505;
+    }
+
+    /* scanlines */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0) 0px,
+        rgba(0,0,0,0) 2px,
+        rgba(0,0,0,0.22) 3px,
+        rgba(0,0,0,0.22) 4px
+      );
+      mix-blend-mode: multiply;
+      z-index: 999;
+      animation: scanRoll 8s linear infinite;
+    }
+    @keyframes scanRoll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(4px); }
+    }
+
+    /* noise */
+    #noise {
+      position: fixed;
+      inset: -50px;
+      pointer-events: none;
+      opacity: 0.13;
+      z-index: 998;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>');
+      animation: noiseShift 0.2s steps(2) infinite;
+      mix-blend-mode: overlay;
+    }
+    @keyframes noiseShift {
+      0% { transform: translate(0,0); }
+      25% { transform: translate(-2%, 1%); }
+      50% { transform: translate(1%, -1%); }
+      75% { transform: translate(-1%, -2%); }
+      100% { transform: translate(2%, 1%); }
+    }
+
+    header {
+      position: relative;
+      padding: 28px 16px 10px;
+      border-bottom: 1px solid rgba(157,255,0,0.25);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .glitch {
+      position: relative;
+      display: inline-block;
+      font-size: clamp(28px, 7vw, 86px);
+      line-height: 0.95;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+      text-transform: uppercase;
+      text-shadow:
+        2px 0 var(--blood),
+        -2px 0 var(--cyan),
+        0 0 18px rgba(157,255,0,0.35);
+      animation: skew 2.2s infinite linear alternate-reverse;
+      filter: contrast(1.3);
+    }
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      background: transparent;
+      clip-path: inset(0 0 0 0);
+    }
+    .glitch::before {
+      left: 3px;
+      color: var(--blood);
+      text-shadow: -2px 0 var(--acid);
+      animation: glitchTop 1.4s infinite linear alternate-reverse;
+    }
+    .glitch::after {
+      left: -3px;
+      color: var(--cyan);
+      text-shadow: 2px 0 var(--blood);
+      animation: glitchBottom 1.1s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchTop {
+      0% { clip-path: inset(0 0 85% 0); transform: translate(-2px, -1px); }
+      10% { clip-path: inset(15% 0 60% 0); transform: translate(2px, 1px); }
+      20% { clip-path: inset(40% 0 40% 0); transform: translate(-1px, 0); }
+      30% { clip-path: inset(70% 0 10% 0); transform: translate(1px, -1px); }
+      40% { clip-path: inset(5% 0 75% 0); transform: translate(-3px, 1px); }
+      50% { clip-path: inset(55% 0 25% 0); transform: translate(2px, 0); }
+      60% { clip-path: inset(25% 0 55% 0); transform: translate(-1px, 2px); }
+      70% { clip-path: inset(80% 0 5% 0); transform: translate(3px, -1px); }
+      80% { clip-path: inset(35% 0 45% 0); transform: translate(-2px, 1px); }
+      90% { clip-path: inset(10% 0 70% 0); transform: translate(1px, 0); }
+      100% { clip-path: inset(60% 0 20% 0); transform: translate(-1px, -2px); }
+    }
+    @keyframes glitchBottom {
+      0% { clip-path: inset(80% 0 0 0); transform: translate(2px, 1px); }
+      10% { clip-path: inset(60% 0 15% 0); transform: translate(-2px, 0); }
+      20% { clip-path: inset(30% 0 50% 0); transform: translate(1px, -1px); }
+      30% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+      40% { clip-path: inset(75% 0 5% 0); transform: translate(3px, 0); }
+      50% { clip-path: inset(45% 0 35% 0); transform: translate(-2px, -1px); }
+      60% { clip-path: inset(20% 0 60% 0); transform: translate(1px, 2px); }
+      70% { clip-path: inset(65% 0 15% 0); transform: translate(-3px, 0); }
+      80% { clip-path: inset(5% 0 80% 0); transform: translate(2px, -1px); }
+      90% { clip-path: inset(50% 0 30% 0); transform: translate(-1px, 1px); }
+      100% { clip-path: inset(85% 0 0 0); transform: translate(1px, 0); }
+    }
+    @keyframes skew {
+      0% { transform: skew(0deg); }
+      10% { transform: skew(-1.5deg); }
+      20% { transform: skew(0.6deg); }
+      30% { transform: skew(-0.4deg); }
+      40% { transform: skew(1.2deg); }
+      50% { transform: skew(-0.8deg); }
+      60% { transform: skew(0.2deg); }
+      70% { transform: skew(-1.1deg); }
+      80% { transform: skew(0.9deg); }
+      90% { transform: skew(-0.3deg); }
+      100% { transform: skew(0deg); }
+    }
+
+    .sub {
+      margin: 14px auto 6px;
+      max-width: 900px;
+      font-size: clamp(11px, 2.2vw, 16px);
+      color: #c8c8c8;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .sub .red { color: var(--blood); }
+    .sub .acid { color: var(--acid); }
+
+    .marquee-wrap {
+      border-top: 1px solid rgba(255,26,75,0.4);
+      border-bottom: 1px solid rgba(255,26,75,0.4);
+      background: rgba(30,0,8,0.55);
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 16px;
+    }
+    .marquee {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 22s linear infinite;
+      color: #ff8aa1;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 11px;
+      color: #9aff9a;
+      background: #020402;
+      border-bottom: 1px dashed rgba(157,255,0,0.35);
+    }
+    .status-bar span { white-space: nowrap; }
+    .blink { animation: blink 0.9s steps(1) infinite; color: var(--blood); }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    main {
+      position: relative;
+      padding: 18px 14px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .intro {
+      max-width: 860px;
+      margin: 10px auto 24px;
+      padding: 14px 16px;
+      border: 1px solid rgba(0,255,238,0.25);
+      background: rgba(0,20,20,0.35);
+      color: #bff;
+      font-size: 13px;
+      line-height: 1.8;
+      box-shadow: 0 0 0 1px rgba(255,26,75,0.15), 0 0 30px rgba(0,255,238,0.05);
+      position: relative;
+    }
+    .intro b { color: var(--warn); }
+    .intro .sig { color: var(--blood); display: block; margin-top: 10px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .card {
+      position: relative;
+      min-height: 180px;
+      background: #0a0a0a;
+      border: 1px solid rgba(157,255,0,0.2);
+      overflow: hidden;
+      isolation: isolate;
+      transform: rotate(var(--rot, 0deg)) translate(var(--tx, 0px), var(--ty, 0px));
+      transition: transform 0.15s steps(2), filter 0.2s;
+      box-shadow: 0 0 0 1px rgba(255,26,75,0.1);
+    }
+    .card:hover {
+      transform: rotate(calc(var(--rot, 0deg) * -1)) scale(1.03);
+      z-index: 20;
+      filter: saturate(1.6) contrast(1.2);
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      object-fit: cover;
+      display: block;
+      filter:
+        grayscale(var(--g, 0.6))
+        contrast(var(--c, 1.5))
+        brightness(var(--b, 0.7))
+        hue-rotate(var(--h, 40deg))
+        saturate(var(--s, 1.2))
+        blur(var(--blur, 0px));
+      transform: scale(var(--scale, 1.08));
+      mix-blend-mode: luminosity;
+    }
+    .card .overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,0,60,0.12), transparent 40%, rgba(0,255,200,0.16)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .card .label {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      font-size: 10px;
+      color: #fff;
+      background: rgba(0,0,0,0.72);
+      padding: 4px 6px;
+      border: 1px solid rgba(255,26,75,0.6);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      max-width: calc(100% - 12px);
+      word-break: break-all;
+      z-index: 2;
+    }
+    .card .tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 9px;
+      color: #000;
+      background: var(--acid);
+      padding: 2px 5px;
+      font-weight: 700;
+      z-index: 2;
+      mix-blend-mode: screen;
+    }
+
+    /* fake error popups */
+    .popup {
+      position: fixed;
+      min-width: 180px;
+      max-width: 280px;
+      background: #d4d0c8;
+      color: #000;
+      border: 2px solid #fff;
+      border-right-color: #404040;
+      border-bottom-color: #404040;
+      box-shadow: 2px 2px 0 #000, 8px 8px 20px rgba(0,0,0,0.6);
+      font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+      font-size: 12px;
+      z-index: 500;
+      padding: 0;
+      user-select: none;
+      animation: popIn 0.1s steps(2);
+    }
+    @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .popup .titlebar {
+      background: linear-gradient(90deg, #7a0018, #ff1a4b);
+      color: #fff;
+      padding: 3px 6px;
+      font-weight: 700;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .popup .titlebar button {
+      background: #d4d0c8;
+      border: 1px solid #fff;
+      border-right-color: #404040;
+      border-bottom-color: #404040;
+      width: 18px;
+      height: 16px;
+      font-size: 10px;
+      line-height: 12px;
+      padding: 0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .popup .body { padding: 12px 10px; line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
+    .popup .icon { font-size: 22px; line-height: 1; flex-shrink: 0; }
+    .popup .actions { padding: 0 10px 10px; text-align: center; }
+    .popup .actions button {
+      background: #d4d0c8;
+      border: 2px solid #fff;
+      border-right-color: #404040;
+      border-bottom-color: #404040;
+      padding: 2px 18px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .popup .actions button:active {
+      border-color: #404040;
+      border-right-color: #fff;
+      border-bottom-color: #fff;
+    }
+
+    .center-message {
+      margin: 28px auto 10px;
+      text-align: center;
+      font-size: clamp(16px, 3.5vw, 34px);
+      color: var(--blood);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 10px rgba(255,26,75,0.7);
+      min-height: 1.4em;
+      padding: 0 10px;
+      word-break: break-word;
+    }
+
+    .terminal {
+      margin: 26px auto 0;
+      max-width: 980px;
+      background: rgba(0, 10, 0, 0.82);
+      border: 1px solid rgba(157,255,0,0.35);
+      padding: 14px 14px 10px;
+      color: #8dff8d;
+      font-size: 12px;
+      line-height: 1.7;
+      min-height: 160px;
+      box-shadow: inset 0 0 40px rgba(0,255,0,0.05);
+      overflow: hidden;
+    }
+    .terminal .line { white-space: pre-wrap; word-break: break-word; }
+    .terminal .dim { color: #4f8a4f; }
+    .terminal .bad { color: #ff6a86; }
+    .terminal .warn { color: #ffe36a; }
+
+    .eye {
+      position: fixed;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 400;
+      filter: drop-shadow(0 0 8px rgba(255,0,0,0.8));
+      animation: floatEye 6s ease-in-out infinite;
+      opacity: 0.75;
+    }
+    @keyframes floatEye {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    footer {
+      padding: 28px 16px 40px;
+      text-align: center;
+      color: #777;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      border-top: 1px solid rgba(255,26,75,0.2);
+    }
+    footer a { color: #9aff9a; }
+
+    /* occasional violent shake */
+    .shake {
+      animation: shake 0.18s steps(2) 1;
+    }
+    @keyframes shake {
+      0% { transform: translate(0,0) skew(0deg); filter: none; }
+      20% { transform: translate(-8px, 3px) skew(-1deg); filter: hue-rotate(40deg); }
+      40% { transform: translate(8px, -4px) skew(1.5deg); filter: invert(0.1); }
+      60% { transform: translate(-5px, -2px) skew(-0.5deg); filter: saturate(2); }
+      80% { transform: translate(6px, 5px) skew(1deg); filter: hue-rotate(-30deg); }
+      100% { transform: translate(0,0) skew(0deg); filter: none; }
+    }
+
+    @media (max-width: 600px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card, .card img { min-height: 140px; }
+      .popup { max-width: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="noise"></div>
+  <header>
+    <div class="glitch" data-text="DO NOT LOOK" id="mainTitle">DO NOT LOOK</div>
+    <p class="sub">
+      <span class="acid">signal detected</span> / <span class="red">reality mismatch</span> / this page is not stable
+    </p>
+    <div class="marquee-wrap">
+      <div class="marquee">
+        +++ SYSTEM WARNING +++ THE IMAGES ARE NOT WHAT THEY SEEM +++ DO NOT REFRESH +++ DO NOT TRUST YOUR EYES +++ MEMORY LEAK IN SECTOR 7 +++ IT KNOWS YOU ARE HERE +++ THERE IS NO EXIT +++ SIGNAL 13:13:13 +++ 
+      </div>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span>STATUS: <span class="blink">UNSTABLE</span></span>
+    <span>VISITORS: <span id="visitorCount">000013</span></span>
+    <span>REALITY: <span id="reality">73%</span></span>
+    <span>TIME: <span id="clock">--:--:--</span></span>
+    <span>COORDS: <span id="coords">???</span></span>
+  </div>
+
+  <main id="main">
+    <div class="intro">
+      <b>[TRANSMISSION INTERCEPTED]</b><br>
+      This archive was recovered from a disk that should not exist.
+      The images below were captured automatically. They change when you are not looking.
+      Some of them remember being something else.
+      <span class="sig">// if you can read this, you are already inside.</span>
+    </div>
+
+    <div class="center-message" id="centerMsg">it sees you</div>
+
+    <section class="gallery" id="gallery" aria-label="corrupted image archive"></section>
+
+    <div class="terminal" id="terminal" aria-label="system log">
+      <div class="line dim">[boot] initializing void://localhost ...</div>
+      <div class="line">[ok] surface loaded. <span class="bad">something is wrong.</span></div>
+    </div>
+  </main>
+
+  <footer>
+    <div>GLITCH VOID / NO RIGHTS RESERVED / NO WAY OUT</div>
+    <div style="margin-top:8px; color:#555;">built from static + noise + bad decisions</div>
+  </footer>
+  <script>
+    (function () {
+      const gallery = document.getElementById('gallery');
+      const terminal = document.getElementById('terminal');
+      const centerMsg = document.getElementById('centerMsg');
+      const mainTitle = document.getElementById('mainTitle');
+      const clockEl = document.getElementById('clock');
+      const realityEl = document.getElementById('reality');
+      const coordsEl = document.getElementById('coords');
+      const visitorEl = document.getElementById('visitorCount');
+
+      const messages = [
+        'it sees you',
+        'do not blink',
+        'why are you still here',
+        'this is not a website',
+        'you were not supposed to find this',
+        'look behind you',
+        'the images are watching',
+        'smile',
+        'we remember you',
+        'error: soul not found',
+        'who is breathing',
+        'stop scrolling',
+        'it hurts to be perceived',
+        'hello? is anyone there?',
+        'you look different today',
+        'do not trust the next image',
+        'everything is fine :)',
+        'nothing is fine',
+        'wake up'
+      ];
+
+      const labels = [
+        'subject_??', 'do_not_open.jpg', 'memory_leak', 'face_404', 'last_seen',
+        'unknown', 'red_room.png', 'no_signal', 'corridor', 'eye_contact',
+        'static_child', 'home.mov', 'mirror_01', 'it_was_here', 'help_me',
+        'deleted', 'watching_you', 'not_human', 'audio_only', 'final_frame'
+      ];
+
+      const popupTexts = [
+        { title: 'System Error', icon: '⚠️', text: 'Reality.dll has stopped responding.' },
+        { title: 'Warning', icon: '👁️', text: 'You have been looking for too long.' },
+        { title: 'Unknown Process', icon: '☠️', text: 'Something is running in the background.' },
+        { title: 'Memory', icon: '🧠', text: 'A memory you do not own was found.' },
+        { title: 'Exit', icon: '🚪', text: 'There is no exit. Do you want to continue?' },
+        { title: 'Face Detection', icon: '📷', text: '1 face detected. 2 faces expected.' },
+        { title: 'Network', icon: '📡', text: 'Connection to reality: UNSTABLE.' },
+        { title: 'File', icon: '📁', text: 'DO_NOT_OPEN.final.final.real.jpg is corrupted.' }
+      ];
+
+      const logLines = [
+        ['dim', '[scan] searching for witnesses...'],
+        ['bad', '[err] HUMAN_DETECTED = true'],
+        ['warn', '[warn] image buffer overflowing'],
+        ['dim', '[sys] rewriting memory block 0x00013'],
+        ['bad', '[err] the mirror did not match'],
+        ['dim', '[net] ping void://??? timeout'],
+        ['warn', '[warn] do not look directly at card #'],
+        ['bad', '[fatal] smile.exe crashed'],
+        ['dim', '[trace] footsteps behind you: 1'],
+        ['warn', '[warn] reality integrity dropping'],
+        ['dim', '[io] saving your face... done'],
+        ['bad', '[err] you should not have seen that'],
+        ['dim', '[sys] time is moving wrong'],
+        ['warn', '[glitch] ████ ███ ██ █████']
+      ];
+
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function rint(min, max) { return Math.floor(rand(min, max + 1)); }
+
+      // weird generated "image" via canvas
+      function makeWeirdDataUri(seed) {
+        const c = document.createElement('canvas');
+        const w = 320, h = 240;
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        // base gradient
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        const hues = [seed * 47 % 360, (seed * 91 + 120) % 360, (seed * 33 + 240) % 360];
+        g.addColorStop(0, `hsl(${hues[0]} 70% 8%)`);
+        g.addColorStop(0.5, `hsl(${hues[1]} 60% 18%)`);
+        g.addColorStop(1, `hsl(${hues[2]} 80% 6%)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        // random shapes
+        for (let i = 0; i < 18; i++) {
+          ctx.fillStyle = `hsla(${(seed * 53 + i * 37) % 360}, ${40 + i * 3}%, ${20 + (i % 5) * 10}%, ${0.08 + (i % 4) * 0.07})`;
+          const x = (Math.sin(seed + i) * 0.5 + 0.5) * w;
+          const y = (Math.cos(seed * 1.3 + i) * 0.5 + 0.5) * h;
+          const rw = 20 + ((seed * (i + 3)) % 160);
+          const rh = 10 + ((seed * (i + 7)) % 140);
+          ctx.fillRect(x - rw / 2, y - rh / 2, rw, rh);
+        }
+
+        // "eye" / circle
+        const cx = w * (0.3 + ((seed * 17) % 40) / 100);
+        const cy = h * (0.3 + ((seed * 13) % 40) / 100);
+        const r = 20 + (seed % 30);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${(seed * 70) % 360}, 20%, 85%, 0.8)`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx + (seed % 7 - 3), cy, r * 0.45, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${(seed * 90) % 360}, 80%, 30%, 0.95)`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx + (seed % 7 - 3), cy, r * 0.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#000';
+        ctx.fill();
+
+        // horizontal glitch lines
+        for (let i = 0; i < 28; i++) {
+          const y = (i * 37 + seed * 11) % h;
+          const hh = 1 + (i % 4);
+          ctx.fillStyle = `rgba(${i % 2 ? 255 : 0}, ${i % 3 ? 255 : 40}, ${i % 2 ? 80 : 255}, ${0.05 + (i % 5) * 0.03})`;
+          ctx.fillRect(0, y, w, hh);
+          // shift slice
+          if (i % 5 === 0) {
+            const sliceH = 6 + (i % 10);
+            const sy = (y + 20) % (h - sliceH);
+            try {
+              const img = ctx.getImageData(0, sy, w, sliceH);
+              ctx.putImageData(img, (i % 2 ? 8 : -8), sy);
+            } catch (e) {}
+          }
+        }
+
+        // text
+        ctx.font = 'bold 22px monospace';
+        ctx.fillStyle = `rgba(255, 30, 70, ${0.25 + (seed % 5) * 0.08})`;
+        ctx.fillText(pick(['HELP', 'SEE ME', 'WHY', 'RUN', 'NULL', '404', 'WAKE UP', 'HOME']), 10 + (seed % 40), h - 20 - (seed % 60));
+        ctx.font = '11px monospace';
+        ctx.fillStyle = 'rgba(180,255,180,0.35)';
+        ctx.fillText('REC ' + new Date(1000000000000 + seed * 99999991).toISOString().slice(0, 19).replace('T', ' '), 8, 18);
+
+        return c.toDataURL('image/jpeg', 0.72);
+      }
+      function buildGallery() {
+        const total = 24;
+        for (let i = 0; i < total; i++) {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.setProperty('--rot', rand(-4, 4).toFixed(2) + 'deg');
+          card.style.setProperty('--tx', rand(-6, 6).toFixed(1) + 'px');
+          card.style.setProperty('--ty', rand(-6, 6).toFixed(1) + 'px');
+          card.style.setProperty('--g', rand(0, 1).toFixed(2));
+          card.style.setProperty('--c', rand(1.0, 2.2).toFixed(2));
+          card.style.setProperty('--b', rand(0.35, 0.95).toFixed(2));
+          card.style.setProperty('--h', rint(-40, 320) + 'deg');
+          card.style.setProperty('--s', rand(0.2, 2.2).toFixed(2));
+          card.style.setProperty('--blur', (Math.random() < 0.25 ? rand(0.5, 2.2) : 0).toFixed(2) + 'px');
+          card.style.setProperty('--scale', rand(1.02, 1.25).toFixed(2));
+
+          const img = document.createElement('img');
+          img.loading = 'lazy';
+          img.alt = 'corrupted image ' + (i + 1);
+          img.decoding = 'async';
+
+          // Mix: some real random photos (picsum) distorted, some generated weird canvases
+          if (i % 3 === 0) {
+            img.src = makeWeirdDataUri(i * 13 + rint(1, 999));
+            img.dataset.kind = 'gen';
+          } else {
+            const w = rint(200, 420);
+            const h = rint(180, 360);
+            const seed = rint(1, 1000) + i;
+            // picsum gives random photos; we distort heavily with CSS filters
+            img.src = `https://picsum.photos/seed/void${seed}/${w}/${h}?grayscale`;
+            img.dataset.kind = 'picsum';
+            img.dataset.seed = String(seed);
+            img.dataset.w = String(w);
+            img.dataset.h = String(h);
+            img.onerror = function () {
+              // fallback to generated if offline
+              this.onerror = null;
+              this.src = makeWeirdDataUri(seed);
+              this.dataset.kind = 'gen';
+            };
+          }
+
+          const overlay = document.createElement('div');
+          overlay.className = 'overlay';
+
+          const label = document.createElement('div');
+          label.className = 'label';
+          label.textContent = pick(labels) + ' #' + String(rint(10, 99));
+
+          const tag = document.createElement('div');
+          tag.className = 'tag';
+          tag.textContent = pick(['LOST', 'LIVE', 'DEAD', '???', 'ERR', 'SEEN']);
+
+          card.appendChild(img);
+          card.appendChild(overlay);
+          card.appendChild(label);
+          card.appendChild(tag);
+          gallery.appendChild(card);
+        }
+      }
+
+      function addLog(text, cls) {
+        const line = document.createElement('div');
+        line.className = 'line ' + (cls || '');
+        line.textContent = text;
+        terminal.appendChild(line);
+        // keep terminal bounded
+        while (terminal.children.length > 18) {
+          terminal.removeChild(terminal.children[0]);
+        }
+        terminal.scrollTop = terminal.scrollHeight;
+      }
+
+      function randomLog() {
+        const entry = pick(logLines);
+        let msg = entry[1];
+        if (msg.includes('#')) msg = msg + rint(1, 24);
+        const ts = new Date().toLocaleTimeString('en-GB');
+        addLog(`[${ts}] ${msg.replace(/^\[(.*?)\]\s*/, '')}`, entry[0]);
+      }
+
+      function spawnPopup() {
+        // limit popups
+        const existing = document.querySelectorAll('.popup');
+        if (existing.length > 5) {
+          existing[0].remove();
+        }
+        const p = pick(popupTexts);
+        const el = document.createElement('div');
+        el.className = 'popup';
+        const x = rint(10, Math.max(10, window.innerWidth - 260));
+        const y = rint(10, Math.max(10, window.innerHeight - 180));
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.innerHTML = `
+          <div class="titlebar">
+            <span>${p.title}</span>
+            <button type="button" class="xbtn" aria-label="close">x</button>
+          </div>
+          <div class="body">
+            <div class="icon">${p.icon}</div>
+            <div class="text">${p.text}</div>
+          </div>
+          <div class="actions"><button type="button" class="okbtn">OK</button></div>
+        `;
+        function close() { el.remove(); maybeSpawnMore(); }
+        function maybeSpawnMore() {
+          // annoying behavior: sometimes spawn another
+          if (Math.random() < 0.35) setTimeout(spawnPopup, 250);
+        }
+        el.querySelector('.xbtn').addEventListener('click', close);
+        el.querySelector('.okbtn').addEventListener('click', close);
+        document.body.appendChild(el);
+      }
+
+      function updateClock() {
+        const d = new Date();
+        // occasionally show wrong time
+        if (Math.random() < 0.08) {
+          const hh = String(rint(0, 99)).padStart(2, '0');
+          const mm = String(rint(0, 99)).padStart(2, '0');
+          const ss = String(rint(0, 99)).padStart(2, '0');
+          clockEl.textContent = `${hh}:${mm}:${ss}`;
+          clockEl.style.color = '#ff1a4b';
+        } else {
+          clockEl.textContent = d.toLocaleTimeString('en-GB');
+          clockEl.style.color = '';
+        }
+      }
+
+      function updateReality() {
+        const v = Math.max(0, Math.min(99, Math.floor(40 + Math.random() * 50 - (Math.random() < 0.1 ? 30 : 0))));
+        realityEl.textContent = v + '%';
+        realityEl.style.color = v < 40 ? '#ff1a4b' : '#9aff9a';
+      }
+
+      function updateCoords() {
+        const a = (Math.random() * 180 - 90).toFixed(4);
+        const b = (Math.random() * 360 - 180).toFixed(4);
+        coordsEl.textContent = `${a}, ${b}`;
+      }
+
+      function mutateTitle() {
+        const variants = [
+          'DO NOT LOOK',
+          'D0 N0T L00K',
+          'IT SEES YOU',
+          'WHY ARE YOU HERE',
+          'LOOK CLOSER',
+          'YOU FOUND IT',
+          'NO EXIT',
+          'HELP ME',
+          'STAY AWHILE'
+        ];
+        const t = pick(variants);
+        mainTitle.textContent = t;
+        mainTitle.setAttribute('data-text', t);
+      }
+
+      function mutateCards() {
+        const cards = document.querySelectorAll('.card');
+        if (!cards.length) return;
+        // mutate a few random cards
+        const count = rint(1, 4);
+        for (let i = 0; i < count; i++) {
+          const card = cards[rint(0, cards.length - 1)];
+          card.style.setProperty('--rot', rand(-6, 6).toFixed(2) + 'deg');
+          card.style.setProperty('--h', rint(-60, 360) + 'deg');
+          card.style.setProperty('--g', rand(0, 1).toFixed(2));
+          card.style.setProperty('--c', rand(0.8, 2.4).toFixed(2));
+          card.style.setProperty('--b', rand(0.25, 1).toFixed(2));
+          card.style.setProperty('--s', rand(0.1, 2.8).toFixed(2));
+          card.style.setProperty('--tx', rand(-10, 10).toFixed(1) + 'px');
+          card.style.setProperty('--ty', rand(-10, 10).toFixed(1) + 'px');
+          // sometimes swap image source to keep it "random"
+          const img = card.querySelector('img');
+          if (img && Math.random() < 0.3) {
+            if (img.dataset.kind === 'picsum') {
+              const newSeed = rint(1, 2000);
+              const w = img.dataset.w || 300;
+              const h = img.dataset.h || 240;
+              img.src = `https://picsum.photos/seed/void${newSeed}/${w}/${h}?grayscale`;
+              img.dataset.seed = String(newSeed);
+            } else {
+              img.src = makeWeirdDataUri(rint(1, 9999));
+            }
+          }
+          const label = card.querySelector('.label');
+          if (label && Math.random() < 0.5) {
+            label.textContent = pick(labels) + ' #' + String(rint(10, 99));
+          }
+          const tag = card.querySelector('.tag');
+          if (tag && Math.random() < 0.4) {
+            tag.textContent = pick(['LOST', 'LIVE', 'DEAD', '???', 'ERR', 'SEEN', 'GONE']);
+          }
+        }
+      }
+
+      function shake() {
+        document.body.classList.remove('shake');
+        // force reflow
+        void document.body.offsetWidth;
+        document.body.classList.add('shake');
+        setTimeout(() => document.body.classList.remove('shake'), 200);
+      }
+
+      function spawnEye() {
+        const existing = document.querySelectorAll('.eye');
+        if (existing.length > 6) existing[0].remove();
+        const e = document.createElement('div');
+        e.className = 'eye';
+        e.textContent = pick(['👁️', '👁', '◉', '☉', '🜏', '⌀']);
+        e.style.left = rint(2, 92) + 'vw';
+        e.style.top = rint(5, 90) + 'vh';
+        e.style.animationDuration = rand(3, 8).toFixed(1) + 's';
+        e.style.fontSize = rint(18, 42) + 'px';
+        document.body.appendChild(e);
+        setTimeout(() => { e.remove(); }, rint(4000, 12000));
+      }
+
+      function scrambleMessage() {
+        centerMsg.textContent = pick(messages);
+        centerMsg.style.color = Math.random() < 0.3 ? '#9dff00' : (Math.random() < 0.5 ? '#ff1a4b' : '#00ffee');
+        centerMsg.style.transform = `skew(${rand(-8, 8).toFixed(1)}deg)`;
+      }
+
+      function corruptVisitor() {
+        const base = 13 + rint(0, 986);
+        const s = String(base).padStart(6, '0');
+        // occasionally corrupt digits
+        visitorEl.textContent = Math.random() < 0.2
+          ? s.replace(/[0-9]/g, (m) => Math.random() < 0.3 ? pick(['#', '?', '!', '█']) : m)
+          : s;
+      }
+
+      // init
+      buildGallery();
+      updateClock();
+      updateReality();
+      updateCoords();
+      corruptVisitor();
+      addLog('[sys] archive mounted: /void/images/*', 'dim');
+      addLog('[warn] ' + (gallery.children.length) + ' artifacts recovered. some are moving.', 'warn');
+
+      // intervals
+      setInterval(updateClock, 1000);
+      setInterval(updateReality, 1800);
+      setInterval(updateCoords, 2500);
+      setInterval(corruptVisitor, 3200);
+      setInterval(randomLog, 2200);
+      setInterval(mutateCards, 1600);
+      setInterval(scrambleMessage, 2400);
+      setInterval(mutateTitle, 3500);
+      setInterval(() => { if (Math.random() < 0.4) spawnEye(); }, 2600);
+      setInterval(() => { if (Math.random() < 0.35) shake(); }, 5000);
+      setInterval(() => { if (Math.random() < 0.25) spawnPopup(); }, 7000);
+
+      // first popup after a bit
+      setTimeout(spawnPopup, 3500);
+      setTimeout(spawnEye, 1200);
+
+      // click anywhere spawns weirdness
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('.popup')) return;
+        if (Math.random() < 0.5) spawnEye();
+        if (Math.random() < 0.25) spawnPopup();
+        randomLog();
+        if (Math.random() < 0.3) shake();
+      });
+
+      // occasional title corruption on mouse move (throttled)
+      let lastMove = 0;
+      document.addEventListener('mousemove', function () {
+        const now = Date.now();
+        if (now - lastMove < 800) return;
+        lastMove = now;
+        if (Math.random() < 0.12) mutateTitle();
+      });
+    })();
+  </script>
+</body>
+</html>
