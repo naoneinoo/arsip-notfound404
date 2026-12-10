@@ -301,6 +301,45 @@
       z-index: 20;
       filter: saturate(1.8) contrast(1.3) hue-rotate(20deg);
     }
+
+    .card.exploding {
+      animation: explodeCard 0.55s cubic-bezier(.1,.8,.2,1) both;
+      z-index: 50;
+    }
+    @keyframes explodeCard {
+      0%   { transform: scale(1) rotate(var(--rot,0deg)); filter: none; opacity: 1; }
+      15%  { transform: scale(1.15) rotate(calc(var(--rot,0deg) + 3deg)); filter: brightness(2) saturate(3) contrast(2); }
+      35%  { transform: scale(0.2) rotate(25deg) skew(12deg); filter: invert(1) blur(2px); opacity: 0.7; }
+      55%  { transform: scale(1.6) rotate(-18deg) skew(-8deg); filter: hue-rotate(180deg) saturate(4) brightness(1.8); opacity: 0.9; }
+      75%  { transform: scale(0.85) rotate(8deg); filter: contrast(2) blur(0px); opacity: 1; }
+      100% { transform: scale(1) rotate(var(--rot,0deg)); filter: none; opacity: 1; }
+    }
+
+    .shard {
+      position: fixed;
+      pointer-events: none;
+      z-index: 800;
+      background: #ff1a4b;
+      mix-blend-mode: screen;
+      box-shadow: 0 0 10px rgba(255,0,0,0.8);
+      animation: shardFly 0.9s cubic-bezier(.1,.7,.2,1) forwards;
+    }
+    @keyframes shardFly {
+      0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(var(--dr)); opacity: 0; }
+    }
+
+    .card.mega-glitch img {
+      animation: imgGlitch 0.4s steps(2) 3;
+    }
+    @keyframes imgGlitch {
+      0% { transform: translate(0,0) scale(1.08); filter: hue-rotate(0deg) saturate(2); }
+      20% { transform: translate(-8px, 3px) scale(1.15) skewX(-6deg); filter: invert(1) hue-rotate(90deg); }
+      40% { transform: translate(10px, -4px) scale(0.95) skewX(8deg); filter: saturate(4) hue-rotate(220deg) brightness(1.8); }
+      60% { transform: translate(-6px, 6px) scale(1.2) skewY(-4deg); filter: contrast(3) hue-rotate(320deg); }
+      80% { transform: translate(5px, -2px) scale(1.05) skewX(3deg); filter: blur(1px) saturate(2); }
+      100% { transform: translate(0,0) scale(1.08); filter: none; }
+    }
     .card img {
       width: 100%;
       height: 100%;
@@ -1361,6 +1400,53 @@
           : s;
       }
 
+      function explodeCard(card) {
+        if (!card) {
+          const cards = document.querySelectorAll('.card');
+          if (!cards.length) return;
+          card = cards[rint(0, cards.length - 1)];
+        }
+        card.classList.remove('exploding', 'mega-glitch');
+        void card.offsetWidth;
+        card.classList.add('exploding', 'mega-glitch');
+        setTimeout(() => card.classList.remove('exploding', 'mega-glitch'), 700);
+
+        const rect = card.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const colors = ['#ff1a4b', '#9dff00', '#00ffee', '#ffffff', '#ff0000', '#ffe600'];
+        const shardCount = rint(10, 22);
+        for (let i = 0; i < shardCount; i++) {
+          const s = document.createElement('div');
+          s.className = 'shard';
+          const size = rint(4, 18);
+          s.style.width = size + 'px';
+          s.style.height = rint(4, 22) + 'px';
+          s.style.left = (cx + rint(-rect.width/3, rect.width/3)) + 'px';
+          s.style.top = (cy + rint(-rect.height/3, rect.height/3)) + 'px';
+          s.style.background = pick(colors);
+          s.style.setProperty('--dx', rint(-220, 220) + 'px');
+          s.style.setProperty('--dy', rint(-220, 220) + 'px');
+          s.style.setProperty('--dr', rint(-360, 360) + 'deg');
+          s.style.animationDuration = (0.4 + Math.random() * 0.8).toFixed(2) + 's';
+          s.style.borderRadius = Math.random() < 0.3 ? '50%' : '0';
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1200);
+        }
+
+        // flash the page a bit
+        if (Math.random() < 0.5) triggerFlash(Math.random() < 0.5 ? 'blood' : 'invert');
+        if (audioStarted && Math.random() < 0.6) noiseBurst();
+        addLog('[err] artefacto #' + rint(1,28) + ' se desintegró / explotó.', 'bad');
+      }
+
+      function randomExplode() {
+        explodeCard(null);
+        if (Math.random() < 0.25) {
+          setTimeout(() => explodeCard(null), 180);
+        }
+      }
+
       function jumpscareFlash() {
         jtext.textContent = pick(['TE VEO', 'NO TE VAYAS', 'SONRÍE', 'TE ENCONTRÉ', 'DESPIERTA', 'DEMASIADO TARDE', 'YABUJIN', 'لا تهرب', 'MÍRAME', 'الموت قريب']);
         const face = document.getElementById('jface');
@@ -1401,6 +1487,7 @@
       setInterval(() => { if (Math.random() < 0.35) spawnDrip(); }, 1800);
       setInterval(() => { if (Math.random() < 0.08) jumpscareFlash(); }, 9000);
       setInterval(() => { if (Math.random() < 0.12) triggerFlash(Math.random() < 0.5 ? 'blood' : 'invert'); }, 5500);
+      setInterval(() => { if (Math.random() < 0.45) randomExplode(); }, 3200);
       setInterval(() => {
         recText.textContent = Math.random() < 0.2 ? (Math.random()<0.5 ? 'REC ● TE VEN' : 'REC ● YABUJIN') : (Math.random()<0.15 ? 'REC ● هم يراك' : 'REC ● EN VIVO');
       }, 2000);
@@ -1409,6 +1496,15 @@
       setTimeout(spawnPopup, 3000);
       setTimeout(spawnEye, 1000);
       setTimeout(() => spawnDrip(), 800);
+
+      // click card -> explode it
+      gallery.addEventListener('click', function(e) {
+        const card = e.target.closest('.card');
+        if (card) {
+          explodeCard(card);
+          if (Math.random() < 0.4) setTimeout(() => explodeCard(null), 150);
+        }
+      });
 
       // interaction
       function onInteract(e) {
@@ -1420,6 +1516,7 @@
         if (Math.random() < 0.08) jumpscareFlash();
         randomLog();
         if (Math.random() < 0.35) shake();
+        if (Math.random() < 0.4) randomExplode();
         if (e && e.clientX != null) spawnWhisper(e.clientX, e.clientY);
       }
 
