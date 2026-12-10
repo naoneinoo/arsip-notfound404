@@ -27,7 +27,11 @@
         radial-gradient(ellipse at 80% 80%, rgba(255,26,75,0.09), transparent 45%),
         repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
         #050505;
+      transition: filter 0.05s;
     }
+
+    body.invert-flash { filter: invert(1) hue-rotate(180deg) saturate(2); }
+    body.blood-flash { filter: saturate(2.5) contrast(1.4) sepia(0.3) hue-rotate(-20deg); }
 
     /* scanlines */
     body::before {
@@ -56,10 +60,10 @@
       position: fixed;
       inset: -50px;
       pointer-events: none;
-      opacity: 0.13;
+      opacity: 0.16;
       z-index: 998;
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>');
-      animation: noiseShift 0.2s steps(2) infinite;
+      animation: noiseShift 0.18s steps(2) infinite;
       mix-blend-mode: overlay;
     }
     @keyframes noiseShift {
@@ -68,6 +72,50 @@
       50% { transform: translate(1%, -1%); }
       75% { transform: translate(-1%, -2%); }
       100% { transform: translate(2%, 1%); }
+    }
+
+    /* vignette */
+    #vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 997;
+      background:
+        radial-gradient(ellipse at center, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 75%, rgba(40,0,0,0.95) 100%);
+      animation: pulseVignette 4s ease-in-out infinite;
+    }
+    @keyframes pulseVignette {
+      0%,100% { opacity: 0.85; }
+      50% { opacity: 1; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 25%, rgba(0,0,0,0.6) 70%, rgba(80,0,0,0.98) 100%); }
+    }
+
+    /* blood drips */
+    .drip {
+      position: fixed;
+      top: -20px;
+      width: 2px;
+      height: 80px;
+      background: linear-gradient(to bottom, rgba(255,26,75,0), rgba(255,26,75,0.9));
+      border-radius: 0 0 2px 2px;
+      pointer-events: none;
+      z-index: 990;
+      opacity: 0.7;
+      animation: dripDown linear forwards;
+    }
+    .drip::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: -3px;
+      width: 8px;
+      height: 8px;
+      background: rgba(255,26,75,0.85);
+      border-radius: 50%;
+    }
+    @keyframes dripDown {
+      0% { transform: translateY(-100px) scaleY(0.3); opacity: 0; }
+      10% { opacity: 0.8; }
+      100% { transform: translateY(110vh) scaleY(1.2); opacity: 0.1; }
     }
 
     header {
@@ -182,7 +230,7 @@
     .marquee {
       display: inline-block;
       padding-left: 100%;
-      animation: marquee 22s linear infinite;
+      animation: marquee 18s linear infinite;
       color: #ff8aa1;
       font-size: 13px;
       letter-spacing: 0.25em;
@@ -249,9 +297,9 @@
       box-shadow: 0 0 0 1px rgba(255,26,75,0.1);
     }
     .card:hover {
-      transform: rotate(calc(var(--rot, 0deg) * -1)) scale(1.03);
+      transform: rotate(calc(var(--rot, 0deg) * -1)) scale(1.04);
       z-index: 20;
-      filter: saturate(1.6) contrast(1.2);
+      filter: saturate(1.8) contrast(1.3) hue-rotate(20deg);
     }
     .card img {
       width: 100%;
@@ -413,6 +461,85 @@
       50% { transform: translateY(-14px) rotate(8deg); }
     }
 
+    /* jumpscare overlay */
+    #jumpscare {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      pointer-events: none;
+    }
+    #jumpscare.show { display: flex; }
+    #jumpscare .face {
+      font-size: min(40vw, 320px);
+      line-height: 1;
+      filter: drop-shadow(0 0 30px red) contrast(1.5);
+      animation: jshake 0.06s steps(2) infinite;
+      transform-origin: center;
+    }
+    #jumpscare .jtext {
+      margin-top: 10px;
+      color: #ff1a4b;
+      font-size: clamp(18px, 5vw, 48px);
+      font-family: "Courier New", monospace;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px red;
+      animation: jshake 0.08s steps(2) infinite;
+    }
+    @keyframes jshake {
+      0% { transform: translate(0,0) scale(1); }
+      25% { transform: translate(-8px, 4px) scale(1.02) rotate(-1deg); }
+      50% { transform: translate(8px, -6px) scale(0.99) rotate(1deg); }
+      75% { transform: translate(-4px, -3px) scale(1.01); }
+      100% { transform: translate(6px, 5px) scale(1); }
+    }
+
+    /* recording badge */
+    #rec {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 1200;
+      font-size: 11px;
+      font-family: "Courier New", monospace;
+      color: #ff2a4a;
+      background: rgba(0,0,0,0.7);
+      padding: 6px 10px;
+      border: 1px solid rgba(255,26,75,0.6);
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #rec .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #ff1a4b;
+      box-shadow: 0 0 8px #ff1a4b;
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    .whisper {
+      position: fixed;
+      color: rgba(255, 30, 60, 0.75);
+      font-size: 12px;
+      font-family: "Courier New", monospace;
+      pointer-events: none;
+      z-index: 450;
+      text-shadow: 0 0 8px rgba(255,0,0,0.8);
+      white-space: nowrap;
+      animation: whisperFade 2.8s ease-out forwards;
+      letter-spacing: 0.1em;
+    }
+    @keyframes whisperFade {
+      0% { opacity: 0; transform: translateY(0); }
+      10% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-30px); }
+    }
+
     footer {
       padding: 28px 16px 40px;
       text-align: center;
@@ -423,7 +550,6 @@
     }
     footer a { color: #9aff9a; }
 
-    /* occasional violent shake */
     .shake {
       animation: shake 0.18s steps(2) 1;
     }
@@ -445,6 +571,12 @@
 </head>
 <body>
   <div id="noise"></div>
+  <div id="vignette"></div>
+  <div id="rec"><span class="dot"></span><span id="recText">REC ● LIVE FEED</span></div>
+  <div id="jumpscare" aria-hidden="true">
+    <div class="face">👁️‍🗨️</div>
+    <div class="jtext" id="jtext">I SEE YOU</div>
+  </div>
   <header>
     <div class="glitch" data-text="DO NOT LOOK" id="mainTitle">DO NOT LOOK</div>
     <p class="sub">
@@ -452,7 +584,7 @@
     </p>
     <div class="marquee-wrap">
       <div class="marquee">
-        +++ SYSTEM WARNING +++ THE IMAGES ARE NOT WHAT THEY SEEM +++ DO NOT REFRESH +++ DO NOT TRUST YOUR EYES +++ MEMORY LEAK IN SECTOR 7 +++ IT KNOWS YOU ARE HERE +++ THERE IS NO EXIT +++ SIGNAL 13:13:13 +++ 
+        +++ SYSTEM WARNING +++ THE IMAGES ARE NOT WHAT THEY SEEM +++ DO NOT REFRESH +++ DO NOT TRUST YOUR EYES +++ MEMORY LEAK IN SECTOR 7 +++ IT KNOWS YOU ARE HERE +++ THERE IS NO EXIT +++ SIGNAL 13:13:13 +++ IT IS BEHIND THE SCREEN +++ 
       </div>
     </div>
   </header>
@@ -463,6 +595,7 @@
     <span>REALITY: <span id="reality">73%</span></span>
     <span>TIME: <span id="clock">--:--:--</span></span>
     <span>COORDS: <span id="coords">???</span></span>
+    <span>AUDIO: <span id="audioStatus" style="color:#ff6a86">OFF (click to enable)</span></span>
   </div>
 
   <main id="main">
@@ -471,7 +604,7 @@
       This archive was recovered from a disk that should not exist.
       The images below were captured automatically. They change when you are not looking.
       Some of them remember being something else.
-      <span class="sig">// if you can read this, you are already inside.</span>
+      <span class="sig">// if you can read this, you are already inside. do not close this tab.</span>
     </div>
 
     <div class="center-message" id="centerMsg">it sees you</div>
@@ -498,6 +631,10 @@
       const realityEl = document.getElementById('reality');
       const coordsEl = document.getElementById('coords');
       const visitorEl = document.getElementById('visitorCount');
+      const audioStatus = document.getElementById('audioStatus');
+      const jumpscare = document.getElementById('jumpscare');
+      const jtext = document.getElementById('jtext');
+      const recText = document.getElementById('recText');
 
       const messages = [
         'it sees you',
@@ -518,14 +655,25 @@
         'do not trust the next image',
         'everything is fine :)',
         'nothing is fine',
-        'wake up'
+        'wake up',
+        'it knows your name',
+        'do not turn around',
+        'they are inside the walls',
+        'your screen is not yours anymore',
+        'i can hear you'
+      ];
+
+      const whispers = [
+        'behind you', 'closer', 'don\'t move', 'i see you', 'stay', 'why', 'help', 'run', 'too late',
+        'it\'s here', 'look', 'smile :)', 'no no no', 'found you', 'mine'
       ];
 
       const labels = [
         'subject_??', 'do_not_open.jpg', 'memory_leak', 'face_404', 'last_seen',
         'unknown', 'red_room.png', 'no_signal', 'corridor', 'eye_contact',
         'static_child', 'home.mov', 'mirror_01', 'it_was_here', 'help_me',
-        'deleted', 'watching_you', 'not_human', 'audio_only', 'final_frame'
+        'deleted', 'watching_you', 'not_human', 'audio_only', 'final_frame',
+        'under_bed', 'basement', 'no_eyes', 'smiling'
       ];
 
       const popupTexts = [
@@ -536,7 +684,10 @@
         { title: 'Exit', icon: '🚪', text: 'There is no exit. Do you want to continue?' },
         { title: 'Face Detection', icon: '📷', text: '1 face detected. 2 faces expected.' },
         { title: 'Network', icon: '📡', text: 'Connection to reality: UNSTABLE.' },
-        { title: 'File', icon: '📁', text: 'DO_NOT_OPEN.final.final.real.jpg is corrupted.' }
+        { title: 'File', icon: '📁', text: 'DO_NOT_OPEN.final.final.real.jpg is corrupted.' },
+        { title: 'Camera', icon: '📷', text: 'Your camera is on. (it isn\'t. or is it?)' },
+        { title: 'Permission', icon: '🔒', text: 'This page wants to know where you sleep.' },
+        { title: 'Alert', icon: '🩸', text: 'Something is dripping from the top of your screen.' }
       ];
 
       const logLines = [
@@ -553,12 +704,116 @@
         ['dim', '[io] saving your face... done'],
         ['bad', '[err] you should not have seen that'],
         ['dim', '[sys] time is moving wrong'],
-        ['warn', '[glitch] ████ ███ ██ █████']
+        ['warn', '[glitch] ████ ███ ██ █████'],
+        ['bad', '[err] breathing detected near microphone: FALSE (liar)'],
+        ['warn', '[warn] subject is still watching'],
+        ['dim', '[sys] door.open() failed: NO DOOR EXISTS']
       ];
 
       function rand(min, max) { return Math.random() * (max - min) + min; }
       function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
       function rint(min, max) { return Math.floor(rand(min, max + 1)); }
+
+      // --- Audio (WebAudio, starts on first gesture) ---
+      let audioCtx = null;
+      let audioStarted = false;
+      let masterGain = null;
+      function startAudio() {
+        if (audioStarted) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.035; // quiet but eerie
+          masterGain.connect(audioCtx.destination);
+
+          // low drone
+          const drone = audioCtx.createOscillator();
+          const droneGain = audioCtx.createGain();
+          drone.type = 'sawtooth';
+          drone.frequency.value = 55;
+          droneGain.gain.value = 0.6;
+          // lowpass to make it dark
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 220;
+          lp.Q.value = 8;
+          drone.connect(lp);
+          lp.connect(droneGain);
+          droneGain.connect(masterGain);
+          drone.start();
+
+          // second detuned drone
+          const drone2 = audioCtx.createOscillator();
+          const dg2 = audioCtx.createGain();
+          drone2.type = 'sine';
+          drone2.frequency.value = 58.2; // slight detune = uneasy
+          dg2.gain.value = 0.5;
+          drone2.connect(dg2);
+          dg2.connect(masterGain);
+          drone2.start();
+
+          // slow LFO on filter
+          const lfo = audioCtx.createOscillator();
+          const lfoGain = audioCtx.createGain();
+          lfo.type = 'sine';
+          lfo.frequency.value = 0.12;
+          lfoGain.gain.value = 80;
+          lfo.connect(lfoGain);
+          lfoGain.connect(lp.frequency);
+          lfo.start();
+
+          audioStarted = true;
+          audioStatus.textContent = 'ON (ambient)';
+          audioStatus.style.color = '#9aff9a';
+
+          // random creepy beeps
+          setInterval(() => {
+            if (!audioCtx || Math.random() > 0.35) return;
+            beep();
+          }, 2800);
+        } catch (e) {
+          audioStatus.textContent = 'UNAVAILABLE';
+        }
+      }
+
+      function beep() {
+        if (!audioCtx || !masterGain) return;
+        try {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = pick(['sine', 'square', 'triangle']);
+          o.frequency.value = pick([110, 220, 440, 660, 880, 77, 933]);
+          const now = audioCtx.currentTime;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.25, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25 + Math.random() * 0.4);
+          o.connect(g);
+          g.connect(masterGain);
+          o.start(now);
+          o.stop(now + 0.7);
+        } catch (e) {}
+      }
+
+      function noiseBurst() {
+        if (!audioCtx || !masterGain) return;
+        try {
+          const bufferSize = audioCtx.sampleRate * 0.2;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+          const g = audioCtx.createGain();
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1000 + Math.random() * 2000;
+          g.gain.value = 0.12;
+          src.connect(bp); bp.connect(g); g.connect(masterGain);
+          src.start();
+        } catch (e) {}
+      }
 
       // weird generated "image" via canvas
       function makeWeirdDataUri(seed) {
@@ -566,7 +821,6 @@
         const w = 320, h = 240;
         c.width = w; c.height = h;
         const ctx = c.getContext('2d');
-        // base gradient
         const g = ctx.createLinearGradient(0, 0, w, h);
         const hues = [seed * 47 % 360, (seed * 91 + 120) % 360, (seed * 33 + 240) % 360];
         g.addColorStop(0, `hsl(${hues[0]} 70% 8%)`);
@@ -575,8 +829,7 @@
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
 
-        // random shapes
-        for (let i = 0; i < 18; i++) {
+        for (let i = 0; i < 22; i++) {
           ctx.fillStyle = `hsla(${(seed * 53 + i * 37) % 360}, ${40 + i * 3}%, ${20 + (i % 5) * 10}%, ${0.08 + (i % 4) * 0.07})`;
           const x = (Math.sin(seed + i) * 0.5 + 0.5) * w;
           const y = (Math.cos(seed * 1.3 + i) * 0.5 + 0.5) * h;
@@ -585,44 +838,45 @@
           ctx.fillRect(x - rw / 2, y - rh / 2, rw, rh);
         }
 
-        // "eye" / circle
+        // eye / circle
         const cx = w * (0.3 + ((seed * 17) % 40) / 100);
         const cy = h * (0.3 + ((seed * 13) % 40) / 100);
         const r = 20 + (seed % 30);
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${(seed * 70) % 360}, 20%, 85%, 0.8)`;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(cx + (seed % 7 - 3), cy, r * 0.45, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${(seed * 90) % 360}, 80%, 30%, 0.95)`;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(cx + (seed % 7 - 3), cy, r * 0.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#000';
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${(seed * 70) % 360}, 20%, 85%, 0.8)`; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + (seed % 7 - 3), cy, r * 0.45, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${(seed * 90) % 360}, 80%, 30%, 0.95)`; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + (seed % 7 - 3), cy, r * 0.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#000'; ctx.fill();
 
-        // horizontal glitch lines
-        for (let i = 0; i < 28; i++) {
+        // second smaller eye sometimes
+        if (seed % 2 === 0) {
+          const cx2 = cx + r * 2.2;
+          const cy2 = cy + (seed % 10 - 5);
+          ctx.beginPath(); ctx.arc(cx2, cy2, r * 0.6, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(220,220,210,0.7)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(cx2, cy2, r * 0.25, 0, Math.PI * 2);
+          ctx.fillStyle = '#200'; ctx.fill();
+        }
+
+        for (let i = 0; i < 34; i++) {
           const y = (i * 37 + seed * 11) % h;
           const hh = 1 + (i % 4);
           ctx.fillStyle = `rgba(${i % 2 ? 255 : 0}, ${i % 3 ? 255 : 40}, ${i % 2 ? 80 : 255}, ${0.05 + (i % 5) * 0.03})`;
           ctx.fillRect(0, y, w, hh);
-          // shift slice
           if (i % 5 === 0) {
             const sliceH = 6 + (i % 10);
             const sy = (y + 20) % (h - sliceH);
             try {
               const img = ctx.getImageData(0, sy, w, sliceH);
-              ctx.putImageData(img, (i % 2 ? 8 : -8), sy);
+              ctx.putImageData(img, (i % 2 ? 10 : -10), sy);
             } catch (e) {}
           }
         }
 
-        // text
-        ctx.font = 'bold 22px monospace';
+        ctx.font = 'bold 24px monospace';
         ctx.fillStyle = `rgba(255, 30, 70, ${0.25 + (seed % 5) * 0.08})`;
-        ctx.fillText(pick(['HELP', 'SEE ME', 'WHY', 'RUN', 'NULL', '404', 'WAKE UP', 'HOME']), 10 + (seed % 40), h - 20 - (seed % 60));
+        ctx.fillText(pick(['HELP', 'SEE ME', 'WHY', 'RUN', 'NULL', '404', 'WAKE UP', 'HOME', 'BEHIND YOU']), 10 + (seed % 40), h - 20 - (seed % 60));
         ctx.font = '11px monospace';
         ctx.fillStyle = 'rgba(180,255,180,0.35)';
         ctx.fillText('REC ' + new Date(1000000000000 + seed * 99999991).toISOString().slice(0, 19).replace('T', ' '), 8, 18);
@@ -630,27 +884,26 @@
         return c.toDataURL('image/jpeg', 0.72);
       }
       function buildGallery() {
-        const total = 24;
+        const total = 28;
         for (let i = 0; i < total; i++) {
           const card = document.createElement('div');
           card.className = 'card';
-          card.style.setProperty('--rot', rand(-4, 4).toFixed(2) + 'deg');
-          card.style.setProperty('--tx', rand(-6, 6).toFixed(1) + 'px');
-          card.style.setProperty('--ty', rand(-6, 6).toFixed(1) + 'px');
+          card.style.setProperty('--rot', rand(-5, 5).toFixed(2) + 'deg');
+          card.style.setProperty('--tx', rand(-8, 8).toFixed(1) + 'px');
+          card.style.setProperty('--ty', rand(-8, 8).toFixed(1) + 'px');
           card.style.setProperty('--g', rand(0, 1).toFixed(2));
-          card.style.setProperty('--c', rand(1.0, 2.2).toFixed(2));
-          card.style.setProperty('--b', rand(0.35, 0.95).toFixed(2));
+          card.style.setProperty('--c', rand(1.0, 2.4).toFixed(2));
+          card.style.setProperty('--b', rand(0.3, 0.95).toFixed(2));
           card.style.setProperty('--h', rint(-40, 320) + 'deg');
-          card.style.setProperty('--s', rand(0.2, 2.2).toFixed(2));
-          card.style.setProperty('--blur', (Math.random() < 0.25 ? rand(0.5, 2.2) : 0).toFixed(2) + 'px');
-          card.style.setProperty('--scale', rand(1.02, 1.25).toFixed(2));
+          card.style.setProperty('--s', rand(0.2, 2.4).toFixed(2));
+          card.style.setProperty('--blur', (Math.random() < 0.3 ? rand(0.4, 2.5) : 0).toFixed(2) + 'px');
+          card.style.setProperty('--scale', rand(1.02, 1.28).toFixed(2));
 
           const img = document.createElement('img');
           img.loading = 'lazy';
           img.alt = 'corrupted image ' + (i + 1);
           img.decoding = 'async';
 
-          // Mix: some real random photos (picsum) distorted, some generated weird canvases
           if (i % 3 === 0) {
             img.src = makeWeirdDataUri(i * 13 + rint(1, 999));
             img.dataset.kind = 'gen';
@@ -658,14 +911,12 @@
             const w = rint(200, 420);
             const h = rint(180, 360);
             const seed = rint(1, 1000) + i;
-            // picsum gives random photos; we distort heavily with CSS filters
             img.src = `https://picsum.photos/seed/void${seed}/${w}/${h}?grayscale`;
             img.dataset.kind = 'picsum';
             img.dataset.seed = String(seed);
             img.dataset.w = String(w);
             img.dataset.h = String(h);
             img.onerror = function () {
-              // fallback to generated if offline
               this.onerror = null;
               this.src = makeWeirdDataUri(seed);
               this.dataset.kind = 'gen';
@@ -674,11 +925,9 @@
 
           const overlay = document.createElement('div');
           overlay.className = 'overlay';
-
           const label = document.createElement('div');
           label.className = 'label';
           label.textContent = pick(labels) + ' #' + String(rint(10, 99));
-
           const tag = document.createElement('div');
           tag.className = 'tag';
           tag.textContent = pick(['LOST', 'LIVE', 'DEAD', '???', 'ERR', 'SEEN']);
@@ -696,27 +945,21 @@
         line.className = 'line ' + (cls || '');
         line.textContent = text;
         terminal.appendChild(line);
-        // keep terminal bounded
-        while (terminal.children.length > 18) {
-          terminal.removeChild(terminal.children[0]);
-        }
+        while (terminal.children.length > 18) terminal.removeChild(terminal.children[0]);
         terminal.scrollTop = terminal.scrollHeight;
       }
 
       function randomLog() {
         const entry = pick(logLines);
         let msg = entry[1];
-        if (msg.includes('#')) msg = msg + rint(1, 24);
+        if (msg.includes('#')) msg = msg + rint(1, 28);
         const ts = new Date().toLocaleTimeString('en-GB');
         addLog(`[${ts}] ${msg.replace(/^\[(.*?)\]\s*/, '')}`, entry[0]);
       }
 
       function spawnPopup() {
-        // limit popups
         const existing = document.querySelectorAll('.popup');
-        if (existing.length > 5) {
-          existing[0].remove();
-        }
+        if (existing.length > 6) existing[0].remove();
         const p = pick(popupTexts);
         const el = document.createElement('div');
         el.className = 'popup';
@@ -736,10 +979,7 @@
           <div class="actions"><button type="button" class="okbtn">OK</button></div>
         `;
         function close() { el.remove(); maybeSpawnMore(); }
-        function maybeSpawnMore() {
-          // annoying behavior: sometimes spawn another
-          if (Math.random() < 0.35) setTimeout(spawnPopup, 250);
-        }
+        function maybeSpawnMore() { if (Math.random() < 0.4) setTimeout(spawnPopup, 220); }
         el.querySelector('.xbtn').addEventListener('click', close);
         el.querySelector('.okbtn').addEventListener('click', close);
         document.body.appendChild(el);
@@ -747,8 +987,7 @@
 
       function updateClock() {
         const d = new Date();
-        // occasionally show wrong time
-        if (Math.random() < 0.08) {
+        if (Math.random() < 0.1) {
           const hh = String(rint(0, 99)).padStart(2, '0');
           const mm = String(rint(0, 99)).padStart(2, '0');
           const ss = String(rint(0, 99)).padStart(2, '0');
@@ -761,9 +1000,10 @@
       }
 
       function updateReality() {
-        const v = Math.max(0, Math.min(99, Math.floor(40 + Math.random() * 50 - (Math.random() < 0.1 ? 30 : 0))));
+        const v = Math.max(0, Math.min(99, Math.floor(30 + Math.random() * 55 - (Math.random() < 0.15 ? 35 : 0))));
         realityEl.textContent = v + '%';
         realityEl.style.color = v < 40 ? '#ff1a4b' : '#9aff9a';
+        if (v < 25) triggerFlash('blood');
       }
 
       function updateCoords() {
@@ -774,15 +1014,9 @@
 
       function mutateTitle() {
         const variants = [
-          'DO NOT LOOK',
-          'D0 N0T L00K',
-          'IT SEES YOU',
-          'WHY ARE YOU HERE',
-          'LOOK CLOSER',
-          'YOU FOUND IT',
-          'NO EXIT',
-          'HELP ME',
-          'STAY AWHILE'
+          'DO NOT LOOK', 'D0 N0T L00K', 'IT SEES YOU', 'WHY ARE YOU HERE',
+          'LOOK CLOSER', 'YOU FOUND IT', 'NO EXIT', 'HELP ME', 'STAY AWHILE',
+          'BEHIND YOU', 'IT IS INSIDE', 'SMILE FOR ME'
         ];
         const t = pick(variants);
         mainTitle.textContent = t;
@@ -792,21 +1026,19 @@
       function mutateCards() {
         const cards = document.querySelectorAll('.card');
         if (!cards.length) return;
-        // mutate a few random cards
-        const count = rint(1, 4);
+        const count = rint(1, 5);
         for (let i = 0; i < count; i++) {
           const card = cards[rint(0, cards.length - 1)];
-          card.style.setProperty('--rot', rand(-6, 6).toFixed(2) + 'deg');
+          card.style.setProperty('--rot', rand(-7, 7).toFixed(2) + 'deg');
           card.style.setProperty('--h', rint(-60, 360) + 'deg');
           card.style.setProperty('--g', rand(0, 1).toFixed(2));
-          card.style.setProperty('--c', rand(0.8, 2.4).toFixed(2));
-          card.style.setProperty('--b', rand(0.25, 1).toFixed(2));
-          card.style.setProperty('--s', rand(0.1, 2.8).toFixed(2));
-          card.style.setProperty('--tx', rand(-10, 10).toFixed(1) + 'px');
-          card.style.setProperty('--ty', rand(-10, 10).toFixed(1) + 'px');
-          // sometimes swap image source to keep it "random"
+          card.style.setProperty('--c', rand(0.8, 2.6).toFixed(2));
+          card.style.setProperty('--b', rand(0.2, 1).toFixed(2));
+          card.style.setProperty('--s', rand(0.1, 3.0).toFixed(2));
+          card.style.setProperty('--tx', rand(-12, 12).toFixed(1) + 'px');
+          card.style.setProperty('--ty', rand(-12, 12).toFixed(1) + 'px');
           const img = card.querySelector('img');
-          if (img && Math.random() < 0.3) {
+          if (img && Math.random() < 0.35) {
             if (img.dataset.kind === 'picsum') {
               const newSeed = rint(1, 2000);
               const w = img.dataset.w || 300;
@@ -818,53 +1050,81 @@
             }
           }
           const label = card.querySelector('.label');
-          if (label && Math.random() < 0.5) {
-            label.textContent = pick(labels) + ' #' + String(rint(10, 99));
-          }
+          if (label && Math.random() < 0.5) label.textContent = pick(labels) + ' #' + String(rint(10, 99));
           const tag = card.querySelector('.tag');
-          if (tag && Math.random() < 0.4) {
-            tag.textContent = pick(['LOST', 'LIVE', 'DEAD', '???', 'ERR', 'SEEN', 'GONE']);
-          }
+          if (tag && Math.random() < 0.4) tag.textContent = pick(['LOST', 'LIVE', 'DEAD', '???', 'ERR', 'SEEN', 'GONE', 'RUN']);
         }
       }
 
       function shake() {
         document.body.classList.remove('shake');
-        // force reflow
         void document.body.offsetWidth;
         document.body.classList.add('shake');
         setTimeout(() => document.body.classList.remove('shake'), 200);
       }
 
+      function triggerFlash(kind) {
+        const cls = kind === 'blood' ? 'blood-flash' : 'invert-flash';
+        document.body.classList.add(cls);
+        setTimeout(() => document.body.classList.remove(cls), 120 + Math.random() * 120);
+        if (audioStarted) noiseBurst();
+      }
+
       function spawnEye() {
         const existing = document.querySelectorAll('.eye');
-        if (existing.length > 6) existing[0].remove();
+        if (existing.length > 8) existing[0].remove();
         const e = document.createElement('div');
         e.className = 'eye';
-        e.textContent = pick(['👁️', '👁', '◉', '☉', '🜏', '⌀']);
+        e.textContent = pick(['👁️', '👁', '◉', '☉', '🜏', '⌀', '◎']);
         e.style.left = rint(2, 92) + 'vw';
         e.style.top = rint(5, 90) + 'vh';
         e.style.animationDuration = rand(3, 8).toFixed(1) + 's';
-        e.style.fontSize = rint(18, 42) + 'px';
+        e.style.fontSize = rint(18, 46) + 'px';
         document.body.appendChild(e);
         setTimeout(() => { e.remove(); }, rint(4000, 12000));
+      }
+
+      function spawnWhisper(x, y) {
+        const w = document.createElement('div');
+        w.className = 'whisper';
+        w.textContent = pick(whispers);
+        w.style.left = (x + rint(-40, 40)) + 'px';
+        w.style.top = (y + rint(-20, 20)) + 'px';
+        document.body.appendChild(w);
+        setTimeout(() => w.remove(), 2800);
+      }
+
+      function spawnDrip() {
+        const d = document.createElement('div');
+        d.className = 'drip';
+        d.style.left = rint(0, 100) + 'vw';
+        d.style.animationDuration = rand(3, 8).toFixed(1) + 's';
+        d.style.height = rint(40, 140) + 'px';
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 9000);
       }
 
       function scrambleMessage() {
         centerMsg.textContent = pick(messages);
         centerMsg.style.color = Math.random() < 0.3 ? '#9dff00' : (Math.random() < 0.5 ? '#ff1a4b' : '#00ffee');
-        centerMsg.style.transform = `skew(${rand(-8, 8).toFixed(1)}deg)`;
+        centerMsg.style.transform = `skew(${rand(-10, 10).toFixed(1)}deg)`;
       }
 
       function corruptVisitor() {
         const base = 13 + rint(0, 986);
         const s = String(base).padStart(6, '0');
-        // occasionally corrupt digits
-        visitorEl.textContent = Math.random() < 0.2
+        visitorEl.textContent = Math.random() < 0.25
           ? s.replace(/[0-9]/g, (m) => Math.random() < 0.3 ? pick(['#', '?', '!', '█']) : m)
           : s;
       }
 
+      function jumpscareFlash() {
+        jtext.textContent = pick(['I SEE YOU', 'DON\'T LEAVE', 'SMILE', 'FOUND YOU', 'WAKE UP', 'TOO LATE']);
+        jumpscare.classList.add('show');
+        triggerFlash('invert');
+        if (audioStarted) { beep(); noiseBurst(); }
+        setTimeout(() => jumpscare.classList.remove('show'), 180 + Math.random() * 220);
+      }
       // init
       buildGallery();
       updateClock();
@@ -873,40 +1133,79 @@
       corruptVisitor();
       addLog('[sys] archive mounted: /void/images/*', 'dim');
       addLog('[warn] ' + (gallery.children.length) + ' artifacts recovered. some are moving.', 'warn');
+      addLog('[warn] audio layer dormant. touch/click to wake it.', 'warn');
 
-      // intervals
+      // intervals (more intense)
       setInterval(updateClock, 1000);
-      setInterval(updateReality, 1800);
-      setInterval(updateCoords, 2500);
-      setInterval(corruptVisitor, 3200);
-      setInterval(randomLog, 2200);
-      setInterval(mutateCards, 1600);
-      setInterval(scrambleMessage, 2400);
-      setInterval(mutateTitle, 3500);
-      setInterval(() => { if (Math.random() < 0.4) spawnEye(); }, 2600);
-      setInterval(() => { if (Math.random() < 0.35) shake(); }, 5000);
-      setInterval(() => { if (Math.random() < 0.25) spawnPopup(); }, 7000);
+      setInterval(updateReality, 1600);
+      setInterval(updateCoords, 2200);
+      setInterval(corruptVisitor, 3000);
+      setInterval(randomLog, 1800);
+      setInterval(mutateCards, 1300);
+      setInterval(scrambleMessage, 2000);
+      setInterval(mutateTitle, 3000);
+      setInterval(() => { if (Math.random() < 0.5) spawnEye(); }, 2200);
+      setInterval(() => { if (Math.random() < 0.45) shake(); }, 4200);
+      setInterval(() => { if (Math.random() < 0.35) spawnPopup(); }, 6000);
+      setInterval(() => { if (Math.random() < 0.35) spawnDrip(); }, 1800);
+      setInterval(() => { if (Math.random() < 0.08) jumpscareFlash(); }, 9000);
+      setInterval(() => { if (Math.random() < 0.12) triggerFlash(Math.random() < 0.5 ? 'blood' : 'invert'); }, 5500);
+      setInterval(() => {
+        recText.textContent = Math.random() < 0.2 ? 'REC ● THEY SEE YOU' : 'REC ● LIVE FEED';
+      }, 2000);
 
-      // first popup after a bit
-      setTimeout(spawnPopup, 3500);
-      setTimeout(spawnEye, 1200);
+      // first events
+      setTimeout(spawnPopup, 3000);
+      setTimeout(spawnEye, 1000);
+      setTimeout(() => spawnDrip(), 800);
 
-      // click anywhere spawns weirdness
-      document.addEventListener('click', function (e) {
-        if (e.target.closest('.popup')) return;
+      // interaction
+      function onInteract(e) {
+        startAudio();
+        if (e && e.target && e.target.closest && e.target.closest('.popup')) return;
         if (Math.random() < 0.5) spawnEye();
-        if (Math.random() < 0.25) spawnPopup();
+        if (Math.random() < 0.3) spawnPopup();
+        if (Math.random() < 0.2) spawnDrip();
+        if (Math.random() < 0.08) jumpscareFlash();
         randomLog();
-        if (Math.random() < 0.3) shake();
-      });
+        if (Math.random() < 0.35) shake();
+        if (e && e.clientX != null) spawnWhisper(e.clientX, e.clientY);
+      }
+
+      document.addEventListener('click', onInteract);
+      document.addEventListener('touchstart', function (e) {
+        startAudio();
+        const t = e.touches && e.touches[0];
+        if (t) spawnWhisper(t.clientX, t.clientY);
+      }, { passive: true });
 
       // occasional title corruption on mouse move (throttled)
       let lastMove = 0;
-      document.addEventListener('mousemove', function () {
+      document.addEventListener('mousemove', function (e) {
         const now = Date.now();
-        if (now - lastMove < 800) return;
+        if (now - lastMove < 700) return;
         lastMove = now;
-        if (Math.random() < 0.12) mutateTitle();
+        if (Math.random() < 0.15) mutateTitle();
+        if (Math.random() < 0.08) spawnWhisper(e.clientX, e.clientY);
+      });
+
+      // tab visibility mind games
+      const originalTitle = document.title;
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          document.title = 'COME BACK';
+        } else {
+          document.title = originalTitle;
+          mutateTitle();
+          addLog('[sys] subject returned. they always return.', 'bad');
+          if (Math.random() < 0.5) jumpscareFlash();
+        }
+      });
+
+      // beforeunload guilt (some browsers ignore custom text, but attempt)
+      window.addEventListener('beforeunload', function (e) {
+        e.preventDefault();
+        e.returnValue = '';
       });
     })();
   </script>
