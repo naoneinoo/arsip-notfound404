@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Y̷O̸U̵ ̶S̷H̴O̵U̸L̷D̶ ̵N̸O̷T̵ ̶B̷E̸ ̴H̵E̷R̶E̵</title>
+  <title>N̷O̸ ̵D̶E̷B̴E̵R̸I̷A̶S̵ ̶E̷S̸T̴A̵R̷ ̶A̵Q̸U̷I̵</title>
   <meta name="description" content="???.">
   <link rel="preconnect" href="https://picsum.photos">
   <style>
@@ -574,40 +574,41 @@
   <div id="vignette"></div>
   <div id="rec"><span class="dot"></span><span id="recText">REC ● LIVE FEED</span></div>
   <div id="jumpscare" aria-hidden="true">
-    <div class="face">👁️‍🗨️</div>
-    <div class="jtext" id="jtext">I SEE YOU</div>
+    <div class="face" id="jface"></div>
+    <div class="jtext" id="jtext">TE VEO</div>
   </div>
   <header>
-    <div class="glitch" data-text="DO NOT LOOK" id="mainTitle">DO NOT LOOK</div>
+    <div class="glitch" data-text="NO MIRES" id="mainTitle">NO MIRES</div>
     <p class="sub">
-      <span class="acid">signal detected</span> / <span class="red">reality mismatch</span> / this page is not stable
+      <span class="acid">señal detectada</span> / <span class="red">la realidad se rompe</span> / esta página no es estable
     </p>
     <div class="marquee-wrap">
       <div class="marquee">
-        +++ SYSTEM WARNING +++ THE IMAGES ARE NOT WHAT THEY SEEM +++ DO NOT REFRESH +++ DO NOT TRUST YOUR EYES +++ MEMORY LEAK IN SECTOR 7 +++ IT KNOWS YOU ARE HERE +++ THERE IS NO EXIT +++ SIGNAL 13:13:13 +++ IT IS BEHIND THE SCREEN +++ 
+        +++ ALERTA DEL SISTEMA +++ LAS IMÁGENES NO SON LO QUE PARECEN +++ NO ACTUALICES +++ NO CONFÍES EN TUS OJOS +++ YABUJIN ESCUCHA +++ لا تنظر خلفك +++ ELLOS SABEN QUE ESTÁS AQUÍ +++ NO HAY SALIDA +++ SEÑAL 13:13:13 +++ هو خلف الشاشة +++ YABUJIN 𖤐 YABUJIN 𖤐 +++ 
       </div>
     </div>
   </header>
 
   <div class="status-bar">
-    <span>STATUS: <span class="blink">UNSTABLE</span></span>
-    <span>VISITORS: <span id="visitorCount">000013</span></span>
-    <span>REALITY: <span id="reality">73%</span></span>
-    <span>TIME: <span id="clock">--:--:--</span></span>
+    <span>ESTADO: <span class="blink">INESTABLE</span></span>
+    <span>VISITAS: <span id="visitorCount">000013</span></span>
+    <span>REALIDAD: <span id="reality">73%</span></span>
+    <span>HORA: <span id="clock">--:--:--</span></span>
     <span>COORDS: <span id="coords">???</span></span>
-    <span>AUDIO: <span id="audioStatus" style="color:#ff6a86">OFF (click to enable)</span></span>
+    <span>AUDIO: <span id="audioStatus" style="color:#ff6a86">APAGADO (clic para activar)</span></span>
   </div>
 
   <main id="main">
     <div class="intro">
-      <b>[TRANSMISSION INTERCEPTED]</b><br>
-      This archive was recovered from a disk that should not exist.
-      The images below were captured automatically. They change when you are not looking.
-      Some of them remember being something else.
-      <span class="sig">// if you can read this, you are already inside. do not close this tab.</span>
+      <b>[TRANSMISIÓN INTERCEPTADA]</b><br>
+      Este archivo fue recuperado de un disco que no debería existir.
+      Las imágenes de abajo fueron capturadas automáticamente. Cambian cuando no las miras.
+      Algunas recuerdan haber sido otra cosa. <span style="color:#ff8aa1">YABUJIN</span> las vio primero.
+      <div style="margin-top:10px; color:#ff6a86; direction:rtl; font-size:14px; letter-spacing:0.05em;">لا تفتح عينيك كثيراً... نحن نراك الآن</div>
+      <span class="sig">// si puedes leer esto, ya estás dentro. no cierres esta pestaña. لا يوجد مخرج</span>
     </div>
 
-    <div class="center-message" id="centerMsg">it sees you</div>
+    <div class="center-message" id="centerMsg">te está viendo</div>
 
     <section class="gallery" id="gallery" aria-label="corrupted image archive"></section>
 
@@ -618,8 +619,8 @@
   </main>
 
   <footer>
-    <div>GLITCH VOID / NO RIGHTS RESERVED / NO WAY OUT</div>
-    <div style="margin-top:8px; color:#555;">built from static + noise + bad decisions</div>
+    <div>GLITCH VOID / SIN SALIDA / YABUJIN 𖤐 لا عودة</div>
+    <div style="margin-top:8px; color:#555;">construido con estática + ruido + malas decisiones</div>
   </footer>
   <script>
     (function () {
@@ -637,77 +638,87 @@
       const recText = document.getElementById('recText');
 
       const messages = [
-        'it sees you',
-        'do not blink',
-        'why are you still here',
-        'this is not a website',
-        'you were not supposed to find this',
-        'look behind you',
-        'the images are watching',
-        'smile',
-        'we remember you',
-        'error: soul not found',
-        'who is breathing',
-        'stop scrolling',
-        'it hurts to be perceived',
-        'hello? is anyone there?',
-        'you look different today',
-        'do not trust the next image',
-        'everything is fine :)',
-        'nothing is fine',
-        'wake up',
-        'it knows your name',
-        'do not turn around',
-        'they are inside the walls',
-        'your screen is not yours anymore',
-        'i can hear you'
+        'te está mirando',
+        'no parpadees',
+        '¿por qué sigues aquí?',
+        'esto no es un sitio web',
+        'no deberías haber encontrado esto',
+        'mira detrás de ti',
+        'las imágenes te observan',
+        'sonríe',
+        'te recordamos',
+        'error: alma no encontrada',
+        '¿quién está respirando?',
+        'deja de bajar',
+        'duele ser percibido',
+        '¿hola? ¿hay alguien ahí?',
+        'hoy te ves diferente',
+        'no confíes en la siguiente imagen',
+        'todo está bien :)',
+        'nada está bien',
+        'despierta',
+        'sabe tu nombre',
+        'no te des la vuelta',
+        'están dentro de las paredes',
+        'tu pantalla ya no es tuya',
+        'puedo oírte',
+        'YABUJIN TE VIO',
+        'لا تنظر خلفك',
+        'هو يراقبك',
+        'yabujin nunca se fue',
+        'اللحم يتذكر'
       ];
 
       const whispers = [
-        'behind you', 'closer', 'don\'t move', 'i see you', 'stay', 'why', 'help', 'run', 'too late',
-        'it\'s here', 'look', 'smile :)', 'no no no', 'found you', 'mine'
+        'detrás de ti', 'más cerca', 'no te muevas', 'te veo', 'quédate', 'por qué', 'ayuda', 'corre', 'demasiado tarde',
+        'está aquí', 'mira', 'sonríe :)', 'no no no', 'te encontré', 'mío', 'yabujin', 'ارحل', 'انظر', 'لا تنام', 'sangre'
       ];
 
       const labels = [
-        'subject_??', 'do_not_open.jpg', 'memory_leak', 'face_404', 'last_seen',
-        'unknown', 'red_room.png', 'no_signal', 'corridor', 'eye_contact',
-        'static_child', 'home.mov', 'mirror_01', 'it_was_here', 'help_me',
-        'deleted', 'watching_you', 'not_human', 'audio_only', 'final_frame',
-        'under_bed', 'basement', 'no_eyes', 'smiling'
+        'sujeto_??', 'no_abrir.jpg', 'fuga_de_memoria', 'rostro_404', 'última_vez',
+        'desconocido', 'cuarto_rojo.png', 'sin_señal', 'pasillo', 'contacto_visual',
+        'niño_estático', 'casa.mov', 'espejo_01', 'estuvo_aquí', 'ayúdame',
+        'borrado', 'te_mira', 'no_humano', 'solo_audio', 'último_fotograma',
+        'bajo_la_cama', 'sótano', 'sin_ojos', 'sonriendo', 'yabujin.wav', 'وجه_ميت', 'لا_تفتح'
       ];
 
       const popupTexts = [
-        { title: 'System Error', icon: '⚠️', text: 'Reality.dll has stopped responding.' },
-        { title: 'Warning', icon: '👁️', text: 'You have been looking for too long.' },
-        { title: 'Unknown Process', icon: '☠️', text: 'Something is running in the background.' },
-        { title: 'Memory', icon: '🧠', text: 'A memory you do not own was found.' },
-        { title: 'Exit', icon: '🚪', text: 'There is no exit. Do you want to continue?' },
-        { title: 'Face Detection', icon: '📷', text: '1 face detected. 2 faces expected.' },
-        { title: 'Network', icon: '📡', text: 'Connection to reality: UNSTABLE.' },
-        { title: 'File', icon: '📁', text: 'DO_NOT_OPEN.final.final.real.jpg is corrupted.' },
-        { title: 'Camera', icon: '📷', text: 'Your camera is on. (it isn\'t. or is it?)' },
-        { title: 'Permission', icon: '🔒', text: 'This page wants to know where you sleep.' },
-        { title: 'Alert', icon: '🩸', text: 'Something is dripping from the top of your screen.' }
+        { title: 'Error del Sistema', icon: '⚠️', text: 'Realidad.dll ha dejado de responder.' },
+        { title: 'Advertencia', icon: '👁️', text: 'Has mirado demasiado tiempo.' },
+        { title: 'Proceso Desconocido', icon: '☠️', text: 'Algo se está ejecutando en segundo plano.' },
+        { title: 'Memoria', icon: '🧠', text: 'Se encontró un recuerdo que no te pertenece.' },
+        { title: 'Salida', icon: '🚪', text: 'No hay salida. ¿Quieres continuar?' },
+        { title: 'Detección Facial', icon: '📷', text: '1 rostro detectado. Se esperaban 2.' },
+        { title: 'Red', icon: '📡', text: 'Conexión con la realidad: INESTABLE.' },
+        { title: 'Archivo', icon: '📁', text: 'NO_ABRIR.final.final.real.jpg está corrupto.' },
+        { title: 'Cámara', icon: '📷', text: 'Tu cámara está encendida. (no lo está. ¿o sí?)' },
+        { title: 'Permiso', icon: '🔒', text: 'Esta página quiere saber dónde duermes.' },
+        { title: 'Alerta', icon: '🩸', text: 'Algo gotea desde la parte superior de tu pantalla.' },
+        { title: 'YABUJIN', icon: '𖤐', text: 'YABUJIN dejó un mensaje para ti: "لا ت逃".' },
+        { title: 'تحذير', icon: '👁️', text: 'نحن نراك. لا تغلق الصفحة.' }
       ];
 
       const logLines = [
-        ['dim', '[scan] searching for witnesses...'],
-        ['bad', '[err] HUMAN_DETECTED = true'],
-        ['warn', '[warn] image buffer overflowing'],
-        ['dim', '[sys] rewriting memory block 0x00013'],
-        ['bad', '[err] the mirror did not match'],
-        ['dim', '[net] ping void://??? timeout'],
-        ['warn', '[warn] do not look directly at card #'],
-        ['bad', '[fatal] smile.exe crashed'],
-        ['dim', '[trace] footsteps behind you: 1'],
-        ['warn', '[warn] reality integrity dropping'],
-        ['dim', '[io] saving your face... done'],
-        ['bad', '[err] you should not have seen that'],
-        ['dim', '[sys] time is moving wrong'],
+        ['dim', '[escaneo] buscando testigos...'],
+        ['bad', '[err] HUMANO_DETECTADO = verdadero'],
+        ['warn', '[aviso] el búfer de imágenes se desborda'],
+        ['dim', '[sys] reescribiendo bloque de memoria 0x00013'],
+        ['bad', '[err] el espejo no coincidió'],
+        ['dim', '[red] ping void://??? tiempo agotado'],
+        ['warn', '[aviso] no mires directamente la tarjeta #'],
+        ['bad', '[fatal] sonrisa.exe se estrelló'],
+        ['dim', '[rastro] pasos detrás de ti: 1'],
+        ['warn', '[aviso] la integridad de la realidad cae'],
+        ['dim', '[io] guardando tu rostro... listo'],
+        ['bad', '[err] no deberías haber visto eso'],
+        ['dim', '[sys] el tiempo se mueve mal'],
         ['warn', '[glitch] ████ ███ ██ █████'],
-        ['bad', '[err] breathing detected near microphone: FALSE (liar)'],
-        ['warn', '[warn] subject is still watching'],
-        ['dim', '[sys] door.open() failed: NO DOOR EXISTS']
+        ['bad', '[err] respiración detectada cerca del micrófono: FALSO (mentira)'],
+        ['warn', '[aviso] el sujeto sigue mirando'],
+        ['dim', '[sys] puerta.abrir() falló: NO EXISTE NINGUNA PUERTA'],
+        ['bad', '[yabujin] señal encontrada: 𖤐𖤐𖤐'],
+        ['warn', '[aviso] لا تنظر إلى الخلف'],
+        ['bad', '[err] otra cara apareció detrás de la tuya']
       ];
 
       function rand(min, max) { return Math.random() * (max - min) + min; }
@@ -765,7 +776,7 @@
           lfo.start();
 
           audioStarted = true;
-          audioStatus.textContent = 'ON (ambient)';
+          audioStatus.textContent = 'ENCENDIDO (ambiente)';
           audioStatus.style.color = '#9aff9a';
 
           // random creepy beeps
@@ -774,7 +785,7 @@
             beep();
           }, 2800);
         } catch (e) {
-          audioStatus.textContent = 'UNAVAILABLE';
+          audioStatus.textContent = 'NO DISPONIBLE';
         }
       }
 
@@ -823,14 +834,14 @@
         const ctx = c.getContext('2d');
         const g = ctx.createLinearGradient(0, 0, w, h);
         const hues = [seed * 47 % 360, (seed * 91 + 120) % 360, (seed * 33 + 240) % 360];
-        g.addColorStop(0, `hsl(${hues[0]} 70% 8%)`);
-        g.addColorStop(0.5, `hsl(${hues[1]} 60% 18%)`);
-        g.addColorStop(1, `hsl(${hues[2]} 80% 6%)`);
+        g.addColorStop(0, `hsl(${hues[0]} 60% 6%)`);
+        g.addColorStop(0.5, `hsl(${hues[1]} 40% 12%)`);
+        g.addColorStop(1, `hsl(${hues[2]} 70% 4%)`);
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
 
         for (let i = 0; i < 22; i++) {
-          ctx.fillStyle = `hsla(${(seed * 53 + i * 37) % 360}, ${40 + i * 3}%, ${20 + (i % 5) * 10}%, ${0.08 + (i % 4) * 0.07})`;
+          ctx.fillStyle = `hsla(${(seed * 53 + i * 37) % 360}, ${30 + i * 3}%, ${15 + (i % 5) * 8}%, ${0.08 + (i % 4) * 0.07})`;
           const x = (Math.sin(seed + i) * 0.5 + 0.5) * w;
           const y = (Math.cos(seed * 1.3 + i) * 0.5 + 0.5) * h;
           const rw = 20 + ((seed * (i + 3)) % 160);
@@ -838,26 +849,52 @@
           ctx.fillRect(x - rw / 2, y - rh / 2, rw, rh);
         }
 
-        // eye / circle
-        const cx = w * (0.3 + ((seed * 17) % 40) / 100);
-        const cy = h * (0.3 + ((seed * 13) % 40) / 100);
-        const r = 20 + (seed % 30);
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${(seed * 70) % 360}, 20%, 85%, 0.8)`; ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + (seed % 7 - 3), cy, r * 0.45, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${(seed * 90) % 360}, 80%, 30%, 0.95)`; ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + (seed % 7 - 3), cy, r * 0.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#000'; ctx.fill();
+        // creepy face base
+        const cx = w * (0.32 + ((seed * 17) % 35) / 100);
+        const cy = h * (0.36 + ((seed * 13) % 25) / 100);
+        const r = 26 + (seed % 26);
+        // face shadow
+        ctx.fillStyle = 'rgba(20,15,12,0.45)';
+        ctx.beginPath(); ctx.ellipse(cx + r*0.9, cy + r*0.2, r*1.5, r*1.8, 0, 0, Math.PI*2); ctx.fill();
 
-        // second smaller eye sometimes
-        if (seed % 2 === 0) {
-          const cx2 = cx + r * 2.2;
-          const cy2 = cy + (seed % 10 - 5);
-          ctx.beginPath(); ctx.arc(cx2, cy2, r * 0.6, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(220,220,210,0.7)'; ctx.fill();
-          ctx.beginPath(); ctx.arc(cx2, cy2, r * 0.25, 0, Math.PI * 2);
-          ctx.fillStyle = '#200'; ctx.fill();
+        // left eye (hollow)
+        ctx.beginPath(); ctx.ellipse(cx, cy, r*0.7, r*0.85, -0.1, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(235,230,220,0.88)'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + (seed % 5 - 2), cy + 2, r*0.32, r*0.42, 0, 0, Math.PI*2);
+        ctx.fillStyle = '#120000'; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + (seed % 5 - 1), cy - 2, r*0.12, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(255,40,50,0.9)'; ctx.fill();
+
+        // right eye
+        const cx2 = cx + r * 2.1;
+        const cy2 = cy + (seed % 9 - 4);
+        ctx.beginPath(); ctx.ellipse(cx2, cy2, r*0.65, r*0.8, 0.1, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(230,225,215,0.82)'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx2 + (seed % 5 - 2), cy2 + 2, r*0.28, r*0.38, 0, 0, Math.PI*2);
+        ctx.fillStyle = '#000'; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx2 + (seed % 5 - 2), cy2 - 1, r*0.1, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(255,20,30,0.85)'; ctx.fill();
+
+        // mouth (creepy grin)
+        const my = cy + r * 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - r*0.3, my);
+        ctx.quadraticCurveTo(cx + r*0.9, my + r*0.9, cx + r*2.2, my - r*0.1);
+        ctx.quadraticCurveTo(cx + r*0.9, my + r*0.35, cx - r*0.3, my);
+        ctx.fillStyle = 'rgba(10,0,0,0.9)'; ctx.fill();
+        // teeth
+        ctx.strokeStyle = 'rgba(220,215,200,0.7)';
+        ctx.lineWidth = 1;
+        for (let t = 0; t < 7; t++) {
+          const tx = cx - r*0.1 + t * (r*0.32);
+          ctx.beginPath(); ctx.moveTo(tx, my + 1); ctx.lineTo(tx - 2, my + r*0.28); ctx.stroke();
         }
+
+        // blood tears
+        ctx.strokeStyle = 'rgba(170,0,20,0.6)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx - r*0.2, cy + r*0.8); ctx.quadraticCurveTo(cx - r*0.5, cy + r*1.4, cx - r*0.2, my - r*0.2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx2 + r*0.2, cy2 + r*0.7); ctx.quadraticCurveTo(cx2 + r*0.5, cy2 + r*1.3, cx2 + r*0.1, my - r*0.3); ctx.stroke();
 
         for (let i = 0; i < 34; i++) {
           const y = (i * 37 + seed * 11) % h;
@@ -874,15 +911,62 @@
           }
         }
 
+        // creepy text
         ctx.font = 'bold 24px monospace';
-        ctx.fillStyle = `rgba(255, 30, 70, ${0.25 + (seed % 5) * 0.08})`;
-        ctx.fillText(pick(['HELP', 'SEE ME', 'WHY', 'RUN', 'NULL', '404', 'WAKE UP', 'HOME', 'BEHIND YOU']), 10 + (seed % 40), h - 20 - (seed % 60));
-        ctx.font = '11px monospace';
+        ctx.fillStyle = `rgba(255, 30, 70, ${0.28 + (seed % 5) * 0.08})`;
+        ctx.fillText(pick(['AYÚDAME', 'TE VEO', 'CORRE', 'YABUJIN', 'NO MIRES', 'DESPIERTA', 'SANGRE', 'لا تنظر']), 10 + (seed % 30), h - 20 - (seed % 50));
+        ctx.font = '12px monospace';
         ctx.fillStyle = 'rgba(180,255,180,0.35)';
         ctx.fillText('REC ' + new Date(1000000000000 + seed * 99999991).toISOString().slice(0, 19).replace('T', ' '), 8, 18);
+        ctx.font = 'bold 16px monospace';
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillText('𖤐 YABUJIN 𖤐', w - 150, 24);
 
-        return c.toDataURL('image/jpeg', 0.72);
+        return c.toDataURL('image/jpeg', 0.74);
       }
+      function makeScaryFaceUri(seed) {
+        const mouths = [
+          'M55 145 Q100 185 145 145 Q100 160 55 145 Z',
+          'M60 140 Q100 190 140 140 Q100 155 60 140 Z',
+          'M50 150 Q100 175 150 150 Q100 165 50 150 Z'
+        ];
+        const mouth = mouths[seed % mouths.length];
+        const eyeY = 78 + (seed % 6);
+        const rot = (seed % 7) - 3;
+        const arabic = ['الموت يراك', 'لا مفر', 'هو هنا', 'ابتسم'][seed % 4];
+        const esp = ['TE VEO', 'SONRÍE', 'YABUJIN', 'NO HAY SALIDA'][seed % 4];
+        const skin = ['#d8c9b4', '#cdbba3', '#bfae98', '#e0d2bf'][seed % 4];
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220">
+  <defs>
+    <filter id="n${seed}"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+    <radialGradient id="g${seed}" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="${skin}"/><stop offset="100%" stop-color="#2a1a14"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="220" fill="#050505"/>
+  <g filter="url(#n${seed})" transform="rotate(${rot} 100 110)">
+    <ellipse cx="100" cy="108" rx="74" ry="90" fill="url(#g${seed})"/>
+    <ellipse cx="70" cy="${eyeY}" rx="18" ry="22" fill="#050000"/>
+    <ellipse cx="130" cy="${eyeY + (seed%5)-2}" rx="18" ry="22" fill="#050000"/>
+    <ellipse cx="70" cy="${eyeY+4}" rx="7" ry="10" fill="#1a0000"/>
+    <ellipse cx="130" cy="${eyeY+2}" rx="7" ry="10" fill="#1a0000"/>
+    <circle cx="73" cy="${eyeY-4}" r="3" fill="#ff1a2a"/>
+    <circle cx="133" cy="${eyeY-6}" r="3" fill="#ff1a2a"/>
+    <path d="M95 88 L86 128 L100 136 L114 128 L105 88" fill="none" stroke="rgba(20,0,0,0.5)" stroke-width="2"/>
+    <path d="${mouth}" fill="#120000"/>
+    <path d="M62 148 L72 160 L82 148 L92 162 L102 148 L112 162 L122 148 L132 160 L140 148" fill="none" stroke="#d6d0c8" stroke-width="2"/>
+    <path d="M58 ${eyeY+20} Q54 ${eyeY+50} 60 ${eyeY+75}" fill="none" stroke="rgba(160,0,20,0.75)" stroke-width="2.5"/>
+    <path d="M142 ${eyeY+20} Q146 ${eyeY+50} 140 ${eyeY+75}" fill="none" stroke="rgba(160,0,20,0.75)" stroke-width="2.5"/>
+    <text x="100" y="28" text-anchor="middle" font-size="15" fill="rgba(255,30,50,0.8)" font-family="monospace">${esp}</text>
+    <text x="100" y="210" text-anchor="middle" font-size="14" fill="rgba(255,120,120,0.65)" font-family="monospace">${arabic}</text>
+  </g>
+  <g stroke="rgba(0,255,100,0.08)" stroke-width="1">
+    ${Array.from({length:22}, (_,i)=>`<line x1="0" y1="${i*10}" x2="200" y2="${i*10}"/>`).join('')}
+  </g>
+</svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
       function buildGallery() {
         const total = 28;
         for (let i = 0; i < total; i++) {
@@ -904,7 +988,10 @@
           img.alt = 'corrupted image ' + (i + 1);
           img.decoding = 'async';
 
-          if (i % 3 === 0) {
+          if (i % 5 === 0) {
+            img.src = makeScaryFaceUri(i * 7 + rint(1, 99));
+            img.dataset.kind = 'face';
+          } else if (i % 3 === 0) {
             img.src = makeWeirdDataUri(i * 13 + rint(1, 999));
             img.dataset.kind = 'gen';
           } else {
@@ -1014,9 +1101,10 @@
 
       function mutateTitle() {
         const variants = [
-          'DO NOT LOOK', 'D0 N0T L00K', 'IT SEES YOU', 'WHY ARE YOU HERE',
-          'LOOK CLOSER', 'YOU FOUND IT', 'NO EXIT', 'HELP ME', 'STAY AWHILE',
-          'BEHIND YOU', 'IT IS INSIDE', 'SMILE FOR ME'
+          'NO MIRES', 'N0 M1R3S', 'TE VE', '¿POR QUÉ ESTÁS AQUÍ?',
+          'MIRA MÁS CERCA', 'LO ENCONTRASTE', 'NO HAY SALIDA', 'AYÚDAME', 'QUÉDATE',
+          'DETRÁS DE TI', 'ESTÁ ADENTRO', 'SONRÍE PARA MÍ',
+          'YABUJIN', 'لا تنظر', 'ÉL ESTÁ AQUÍ'
         ];
         const t = pick(variants);
         mainTitle.textContent = t;
@@ -1045,6 +1133,8 @@
               const h = img.dataset.h || 240;
               img.src = `https://picsum.photos/seed/void${newSeed}/${w}/${h}?grayscale`;
               img.dataset.seed = String(newSeed);
+            } else if (img.dataset.kind === 'face') {
+              img.src = makeScaryFaceUri(rint(1, 9999));
             } else {
               img.src = makeWeirdDataUri(rint(1, 9999));
             }
@@ -1119,11 +1209,18 @@
       }
 
       function jumpscareFlash() {
-        jtext.textContent = pick(['I SEE YOU', 'DON\'T LEAVE', 'SMILE', 'FOUND YOU', 'WAKE UP', 'TOO LATE']);
+        jtext.textContent = pick(['TE VEO', 'NO TE VAYAS', 'SONRÍE', 'TE ENCONTRÉ', 'DESPIERTA', 'DEMASIADO TARDE', 'YABUJIN', 'لا تهرب', 'MÍRAME', 'الموت قريب']);
+        const face = document.getElementById('jface');
+        // alternate between scary SVG faces and a giant eye
+        if (Math.random() < 0.75) {
+          face.innerHTML = '<img src="' + makeScaryFaceUri(rint(1,9999)) + '" alt="" style="width:min(72vw,420px);height:min(78vw,460px);object-fit:contain;filter:contrast(1.3) drop-shadow(0 0 25px red);">';
+        } else {
+          face.innerHTML = '<div style="font-size:min(45vw,360px);filter:drop-shadow(0 0 30px red);">👁️</div>';
+        }
         jumpscare.classList.add('show');
         triggerFlash('invert');
         if (audioStarted) { beep(); noiseBurst(); }
-        setTimeout(() => jumpscare.classList.remove('show'), 180 + Math.random() * 220);
+        setTimeout(() => jumpscare.classList.remove('show'), 180 + Math.random() * 260);
       }
       // init
       buildGallery();
@@ -1131,9 +1228,10 @@
       updateReality();
       updateCoords();
       corruptVisitor();
-      addLog('[sys] archive mounted: /void/images/*', 'dim');
-      addLog('[warn] ' + (gallery.children.length) + ' artifacts recovered. some are moving.', 'warn');
-      addLog('[warn] audio layer dormant. touch/click to wake it.', 'warn');
+      addLog('[sys] archivo montado: /void/imagenes/*', 'dim');
+      addLog('[warn] ' + (gallery.children.length) + ' artefactos recuperados. algunos se mueven.', 'warn');
+      addLog('[warn] capa de audio dormida. toca/haz clic para despertarla.', 'warn');
+      addLog('[bad] yabujin.exe detectado en el fondo. لا تنظر', 'bad');
 
       // intervals (more intense)
       setInterval(updateClock, 1000);
@@ -1151,7 +1249,7 @@
       setInterval(() => { if (Math.random() < 0.08) jumpscareFlash(); }, 9000);
       setInterval(() => { if (Math.random() < 0.12) triggerFlash(Math.random() < 0.5 ? 'blood' : 'invert'); }, 5500);
       setInterval(() => {
-        recText.textContent = Math.random() < 0.2 ? 'REC ● THEY SEE YOU' : 'REC ● LIVE FEED';
+        recText.textContent = Math.random() < 0.2 ? (Math.random()<0.5 ? 'REC ● TE VEN' : 'REC ● YABUJIN') : (Math.random()<0.15 ? 'REC ● هم يراك' : 'REC ● EN VIVO');
       }, 2000);
 
       // first events
@@ -1193,11 +1291,11 @@
       const originalTitle = document.title;
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) {
-          document.title = 'COME BACK';
+          document.title = 'VUELVE / ارجع';
         } else {
           document.title = originalTitle;
           mutateTitle();
-          addLog('[sys] subject returned. they always return.', 'bad');
+          addLog('[sys] el sujeto regresó. siempre regresan. لا مفر', 'bad');
           if (Math.random() < 0.5) jumpscareFlash();
         }
       });
