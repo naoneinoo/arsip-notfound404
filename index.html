@@ -584,7 +584,7 @@
     </p>
     <div class="marquee-wrap">
       <div class="marquee">
-        +++ ALERTA DEL SISTEMA +++ LAS IMÁGENES NO SON LO QUE PARECEN +++ NO ACTUALICES +++ NO CONFÍES EN TUS OJOS +++ YABUJIN ESCUCHA +++ لا تنظر خلفك +++ ELLOS SABEN QUE ESTÁS AQUÍ +++ NO HAY SALIDA +++ SEÑAL 13:13:13 +++ هو خلف الشاشة +++ YABUJIN 𖤐 YABUJIN 𖤐 +++ 
+        +++ ALERTA DEL SISTEMA +++ LAS IMÁGENES NO SON LO QUE PARECEN +++ NO ACTUALICES +++ NO CONFÍES EN TUS OJOS +++ YABUJIN ESCUCHA +++ لا تنظر خلفك +++ ELLOS SABEN QUE ESTÁS AQUÍ +++ NO HAY SALIDA +++ SEÑAL 13:13:13 +++ هو خلف الشاشة +++ YABUJIN † YABUJIN † +++ 
       </div>
     </div>
   </header>
@@ -619,7 +619,7 @@
   </main>
 
   <footer>
-    <div>GLITCH VOID / SIN SALIDA / YABUJIN 𖤐 لا عودة</div>
+    <div>GLITCH VOID / SIN SALIDA / YABUJIN † لا عودة</div>
     <div style="margin-top:8px; color:#555;">construido con estática + ruido + malas decisiones</div>
   </footer>
   <script>
@@ -683,19 +683,19 @@
       ];
 
       const popupTexts = [
-        { title: 'Error del Sistema', icon: '⚠️', text: 'Realidad.dll ha dejado de responder.' },
-        { title: 'Advertencia', icon: '👁️', text: 'Has mirado demasiado tiempo.' },
-        { title: 'Proceso Desconocido', icon: '☠️', text: 'Algo se está ejecutando en segundo plano.' },
-        { title: 'Memoria', icon: '🧠', text: 'Se encontró un recuerdo que no te pertenece.' },
-        { title: 'Salida', icon: '🚪', text: 'No hay salida. ¿Quieres continuar?' },
-        { title: 'Detección Facial', icon: '📷', text: '1 rostro detectado. Se esperaban 2.' },
-        { title: 'Red', icon: '📡', text: 'Conexión con la realidad: INESTABLE.' },
-        { title: 'Archivo', icon: '📁', text: 'NO_ABRIR.final.final.real.jpg está corrupto.' },
-        { title: 'Cámara', icon: '📷', text: 'Tu cámara está encendida. (no lo está. ¿o sí?)' },
-        { title: 'Permiso', icon: '🔒', text: 'Esta página quiere saber dónde duermes.' },
-        { title: 'Alerta', icon: '🩸', text: 'Algo gotea desde la parte superior de tu pantalla.' },
-        { title: 'YABUJIN', icon: '𖤐', text: 'YABUJIN dejó un mensaje para ti: "لا ت逃".' },
-        { title: 'تحذير', icon: '👁️', text: 'نحن نراك. لا تغلق الصفحة.' }
+        { title: 'Error del Sistema', icon: '[!]', text: 'Realidad.dll ha dejado de responder.' },
+        { title: 'Advertencia', icon: '[OJO]', text: 'Has mirado demasiado tiempo.' },
+        { title: 'Proceso Desconocido', icon: '[X]', text: 'Algo se está ejecutando en segundo plano.' },
+        { title: 'Memoria', icon: '[MENTE]', text: 'Se encontró un recuerdo que no te pertenece.' },
+        { title: 'Salida', icon: '[SALIDA]', text: 'No hay salida. ¿Quieres continuar?' },
+        { title: 'Detección Facial', icon: '[CAM]', text: '1 rostro detectado. Se esperaban 2.' },
+        { title: 'Red', icon: '[SEÑAL]', text: 'Conexión con la realidad: INESTABLE.' },
+        { title: 'Archivo', icon: '[ARCHIVO]', text: 'NO_ABRIR.final.final.real.jpg está corrupto.' },
+        { title: 'Cámara', icon: '[CAM]', text: 'Tu cámara está encendida. (no lo está. ¿o sí?)' },
+        { title: 'Permiso', icon: '[CERRADO]', text: 'Esta página quiere saber dónde duermes.' },
+        { title: 'Alerta', icon: '[SANGRE]', text: 'Algo gotea desde la parte superior de tu pantalla.' },
+        { title: 'YABUJIN', icon: '†', text: 'YABUJIN dejó un mensaje para ti: "لا تهرب".' },
+        { title: 'تحذير', icon: '[OJO]', text: 'نحن نراك. لا تغلق الصفحة.' }
       ];
 
       const logLines = [
@@ -716,7 +716,7 @@
         ['bad', '[err] respiración detectada cerca del micrófono: FALSO (mentira)'],
         ['warn', '[aviso] el sujeto sigue mirando'],
         ['dim', '[sys] puerta.abrir() falló: NO EXISTE NINGUNA PUERTA'],
-        ['bad', '[yabujin] señal encontrada: 𖤐𖤐𖤐'],
+        ['bad', '[yabujin] señal encontrada: †††'],
         ['warn', '[aviso] لا تنظر إلى الخلف'],
         ['bad', '[err] otra cara apareció detrás de la tuya']
       ];
@@ -920,7 +920,7 @@
         ctx.fillText('REC ' + new Date(1000000000000 + seed * 99999991).toISOString().slice(0, 19).replace('T', ' '), 8, 18);
         ctx.font = 'bold 16px monospace';
         ctx.fillStyle = 'rgba(255,255,255,0.08)';
-        ctx.fillText('𖤐 YABUJIN 𖤐', w - 150, 24);
+        ctx.fillText('† YABUJIN †', w - 150, 24);
 
         return c.toDataURL('image/jpeg', 0.74);
       }
